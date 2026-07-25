@@ -31,7 +31,7 @@ export const pt = {
       "Crio aplicações web, sistemas internos, dashboards, automações e integrações com IA aplicada.",
     bio: [
       "Sou Desenvolvedor Full Stack e estudante de Ciência da Computação, com foco em React, Python, Node.js, TypeScript, PostgreSQL, Next.js e APIs REST.",
-      "Tenho experiência no desenvolvimento de aplicações web, sistemas internos, dashboards, automações e integrações voltadas para reduzir tarefas manuais e organizar processos. Meus projetos incluem sistemas de tickets, gestão de ativos de TI, controle de calorias, APIs financeiras e soluções com IA aplicada.",
+      "Tenho experiência no desenvolvimento de aplicações web, sistemas internos, dashboards, automações e integrações voltadas para reduzir tarefas manuais e organizar processos. Meus projetos incluem plataformas de prospecção, histórico veicular, controle de calorias, APIs financeiras e soluções com IA aplicada.",
       "Minha base em TI, dados e automação me ajuda a construir soluções práticas, conectando frontend, backend, banco de dados e integrações para resolver problemas reais.",
     ],
     email: "nassercaixeta.profissional@gmail.com",
@@ -104,13 +104,25 @@ export const pt = {
   },
   projects: [
     {
+      slug: "nota-tecnica",
+      title: "Nota Técnica",
+      description:
+        "Plataforma full stack de histórico veicular que conecta motoristas e oficinas, com registros de manutenção, documentos e validação.",
+      longDescription:
+        "Plataforma full stack para centralizar o histórico de manutenção de veículos e conectar motoristas a oficinas. O MVP inclui autenticação, cadastro de veículos e oficinas, registros de manutenção, metadados de documentos, validação administrativa, prévia pública do histórico e ranking inicial de oficinas. A solução combina uma interface responsiva em React com uma API assíncrona, banco relacional, migrações e testes automatizados.",
+      technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pytest"],
+      githubUrl: "https://github.com/NasserCaixeta/nota-tecnica-backend",
+      liveUrl: "https://nota-tecnica-frontend.vercel.app",
+      featured: true,
+    },
+    {
       slug: "calocount-backend",
       title: "CaloCount",
       description:
         "Aplicação full stack para controle de calorias, registro de refeições e análise de alimentos por imagem com IA.",
       longDescription:
         "Aplicação full stack para controle de calorias com registro de refeições, acompanhamento diário e análise de alimentos por imagem com IA. O projeto combina frontend, API REST, autenticação, banco de dados relacional e integrações para transformar registros alimentares em informações úteis para o usuário.",
-      technologies: ["React", "Node.js", "TypeScript", "PostgreSQL", "FastAPI", "Google Gemini"],
+      technologies: ["React", "TypeScript", "Python", "PostgreSQL", "FastAPI", "Google Gemini"],
       githubUrl: "https://github.com/NasserCaixeta/Calocount-Backend",
       featured: true,
     },
@@ -120,10 +132,32 @@ export const pt = {
       description:
         "API backend para SaaS financeiro com autenticação, banco de dados, processamento de PDFs e extração de transações com IA.",
       longDescription:
-        "API backend para um SaaS financeiro que processa extratos e faturas em PDF, extrai transações com IA, categoriza despesas e fornece dados estruturados para dashboards. A solução inclui autenticação JWT, persistência com SQLAlchemy, migrações com Alembic, prevenção de duplicidade e integração com Google Gemini.",
-      technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Google Gemini", "JWT"],
+        "SaaS financeiro full stack que processa extratos e faturas em PDF, extrai transações com IA, categoriza despesas e apresenta dados em dashboards. A solução inclui autenticação, persistência assíncrona, migrações, tarefas em background, assinaturas e uma interface responsiva integrada à API.",
+      technologies: ["React", "FastAPI", "PostgreSQL", "Celery", "Redis", "Google Gemini"],
       githubUrl: "https://github.com/NasserCaixeta/PI4-Backend",
       featured: true,
+    },
+    {
+      slug: "prospect",
+      title: "Prospect",
+      description:
+        "Plataforma full stack para busca, organização e acompanhamento de leads e processos de prospecção comercial.",
+      longDescription:
+        "Aplicação full stack para estruturar a prospecção comercial, com autenticação, perfis de acesso, dashboard, busca de empresas, organização e detalhamento de leads e acompanhamento de jobs. O frontend usa cache e sincronização de dados com TanStack Query, enquanto a API organiza usuários, leads e buscas com persistência relacional e automação de navegação.",
+      technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Playwright", "TanStack Query"],
+      githubUrl: "https://github.com/NasserCaixeta/Prospect-backend",
+      liveUrl: "https://prospect-umber.vercel.app",
+    },
+    {
+      slug: "advocacia-pedro-ribeiro",
+      title: "Pedro Ribeiro Advocacia",
+      description:
+        "Site institucional para advocacia empresarial e contratual, com conteúdo gerenciável e painel editorial integrado.",
+      longDescription:
+        "Site institucional responsivo para um escritório de advocacia, desenvolvido com foco em apresentação de serviços, publicação de artigos e conversão por contato. O projeto inclui Sanity CMS, painel editorial integrado em uma rota administrativa, conteúdo estruturado, integração segura com WhatsApp, testes, validação de tipos e deploy na Vercel.",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS", "Vitest", "Vercel"],
+      githubUrl: "https://github.com/NasserCaixeta/Projeto-Advocacia-PedroSilva",
+      liveUrl: "https://projeto-advocacia-pedro-silva.vercel.app",
     },
     {
       slug: "gois-ticket",
@@ -134,7 +168,6 @@ export const pt = {
         "Sistema full stack de chamados para equipes de TI acompanharem solicitações, status e resolução de tickets. O projeto inclui interface web, backend, persistência em banco de dados e dashboard para dar mais visibilidade ao fluxo de atendimento.",
       technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
       githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
-      featured: true,
     },
     {
       slug: "forte-asset-manager",
