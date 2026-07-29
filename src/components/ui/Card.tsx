@@ -10,9 +10,9 @@ export function Card({ children, className, hover = true }: CardProps) {
   return (
     <div
       className={cn(
-        "glass rounded-xl p-6",
+        "pixel-card bg-card p-6",
         hover &&
-          "transition-all duration-300 hover:border-accent/50 hover:glow-accent hover:scale-[1.02]",
+          "pixel-card-interactive hover:border-accent",
         className
       )}
     >

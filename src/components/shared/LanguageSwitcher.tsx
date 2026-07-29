@@ -23,22 +23,32 @@ function getLocalizedPath(pathname: string, nextLocale: Locale) {
 
 export function LanguageSwitcher({ locale, className }: LanguageSwitcherProps) {
   const pathname = usePathname();
+  const navigationLabel =
+    locale === "pt" ? "Seletor de idioma" : "Language selector";
 
   return (
-    <div className={cn("flex items-center gap-1 text-sm font-medium", className)}>
-      {locales.map((item, index) => (
-        <span key={item} className="flex items-center gap-1">
+    <div
+      role="group"
+      className={cn(
+        "inline-flex items-center border-2 border-border bg-card p-0.5 font-display text-xs font-bold uppercase shadow-[2px_2px_0_#d9e5f3]",
+        className
+      )}
+      aria-label={navigationLabel}
+    >
+      {locales.map((item) => (
+        <span key={item} className="flex items-center">
           <Link
             href={getLocalizedPath(pathname, item)}
             className={cn(
-              "transition-colors",
-              item === locale ? "text-accent" : "text-muted hover:text-foreground"
+              "focus-pixel border-2 border-transparent px-2 py-1 leading-none transition-colors focus:outline-none",
+              item === locale
+                ? "border-accent bg-accent text-white"
+                : "text-muted hover:bg-background hover:text-foreground"
             )}
             aria-current={item === locale ? "page" : undefined}
           >
             {localeLabels[item]}
           </Link>
-          {index < locales.length - 1 && <span className="text-muted">/</span>}
         </span>
       ))}
     </div>

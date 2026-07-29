@@ -35,7 +35,7 @@ export function SocialLinks({ personal, className, iconSize = 20 }: SocialLinksP
           href={href}
           target={href.startsWith("mailto") ? undefined : "_blank"}
           rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-          className="text-muted hover:text-accent transition-colors"
+          className="pixel-social-icon-link text-muted transition-colors hover:text-accent"
           aria-label={label}
         >
           <Icon size={iconSize} />

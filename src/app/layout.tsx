@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Sora, DM_Sans } from "next/font/google";
+import { DM_Sans, Pixelify_Sans, Sora } from "next/font/google";
+import { headers } from "next/headers";
+import { htmlLang } from "@/i18n/config";
+import {
+  DOCUMENT_LOCALE_HEADER,
+  getDocumentLocaleFromHeader,
+} from "@/i18n/documentLocale";
 import "./globals.css";
 
 const sora = Sora({
@@ -14,7 +20,14 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const pixel = Pixelify_Sans({
+  subsets: ["latin"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nassercaixeta.dev"),
   title: "Nasser Caixeta | Software Engineer",
   description:
     "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis. Python, Node.js, React, TypeScript.",
@@ -41,13 +54,13 @@ export const metadata: Metadata = {
     title: "Nasser Caixeta | Software Engineer",
     description:
       "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis.",
-    url: "https://nassercaixeta.vercel.app",
+    url: "https://nassercaixeta.dev",
     siteName: "Nasser Caixeta Portfolio",
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Nasser Caixeta | Software Engineer",
     description:
       "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis.",
@@ -58,13 +71,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const requestHeaders = await headers();
+  const locale = getDocumentLocaleFromHeader(
+    requestHeaders.get(DOCUMENT_LOCALE_HEADER),
+  );
+
   return (
-    <html lang="pt-BR" className={`${sora.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html
+      lang={htmlLang[locale]}
+      className={`${sora.variable} ${dmSans.variable} ${pixel.variable}`}
+      suppressHydrationWarning
+    >
       <body>{children}</body>
     </html>
   );

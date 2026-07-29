@@ -1,14 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Logo } from "@/components/shared/Logo";
-import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
-import { Button } from "@/components/ui/Button";
-import { useScrollPosition } from "@/hooks/useScrollPosition";
-import { Dictionary } from "@/i18n/getDictionary";
-import { Locale } from "@/i18n/config";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
+import { Logo } from "@/components/shared/Logo";
+import { useScrollPosition } from "@/hooks/useScrollPosition";
+import { Locale } from "@/i18n/config";
+import { Dictionary } from "@/i18n/getDictionary";
+import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   dictionary: Dictionary;
@@ -19,95 +18,145 @@ export function Header({ dictionary, locale }: HeaderProps) {
   const { isScrolled } = useScrollPosition();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const { navigation, personal, header } = dictionary;
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const { navigation, header } = dictionary;
+  const navigationLabel =
+    locale === "pt" ? "Navegação principal" : "Primary navigation";
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const updateActiveSection = () => {
       const sections = navigation.map((link) => link.href.replace("#", ""));
+      const lastSection = sections.at(-1);
+      const documentHeight = document.documentElement.scrollHeight;
+      const isAtPageBottom =
+        documentHeight > window.innerHeight &&
+        window.scrollY + window.innerHeight >= documentHeight - 1;
+
+      if (isAtPageBottom && lastSection) {
+        setActiveSection((current) =>
+          current === lastSection ? current : lastSection
+        );
+        return;
+      }
 
       for (const section of sections.reverse()) {
         const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(section);
-            break;
-          }
+        if (element && element.getBoundingClientRect().top <= 150) {
+          setActiveSection((current) => (current === section ? current : section));
+          break;
+        }
+
+        if (section === sections[sections.length - 1]) {
+          setActiveSection("");
         }
       }
     };
 
+    const handleScroll = () => {
+      if (frame) {
+        return;
+      }
+
+      frame = window.requestAnimationFrame(() => {
+        updateActiveSection();
+        frame = 0;
+      });
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, [navigation]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  const navigationLinkClassName = (href: string) =>
+    cn(
+      "pixel-nav-link focus-pixel border-2 px-3 py-2 font-display text-xs font-bold uppercase tracking-wide transition-colors focus:outline-none",
+      activeSection === href.replace("#", "")
+        ? "border-accent bg-accent text-white"
+        : "border-transparent text-foreground hover:border-border hover:bg-card"
+    );
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
-        isScrolled ? "glass py-4" : "py-6 bg-transparent"
+        "fixed inset-x-0 top-0 z-40 border-b-2 transition-[background-color,box-shadow,border-color] duration-150",
+        isScrolled
+          ? "border-border bg-card/95 py-3 shadow-[0_4px_0_rgba(8,26,60,0.12)] backdrop-blur-sm"
+          : "border-transparent bg-transparent py-4 md:py-3"
       )}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <Logo />
+      <div className="container mx-auto flex items-center justify-between px-4 sm:px-6">
+        <Logo href={`/${locale}`} />
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav
+          className="hidden items-center gap-1 md:flex"
+          aria-label={navigationLabel}
+        >
           {navigation.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                activeSection === link.href.replace("#", "")
-                  ? "text-accent"
-                  : "text-muted hover:text-foreground"
-              )}
+              className={navigationLinkClassName(link.href)}
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden items-center md:flex">
           <LanguageSwitcher locale={locale} />
-          <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
-            <Button variant="primary" size="sm">
-              {header.connect}
-            </Button>
-          </a>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          ref={mobileMenuButtonRef}
+          className="pixel-button focus-pixel grid size-10 place-items-center border-foreground bg-card text-foreground focus:outline-none md:hidden"
+          onClick={() => setIsMobileMenuOpen((current) => !current)}
           aria-label={header.menuAriaLabel}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden glass mt-4 mx-6 rounded-lg p-6">
-          <nav className="flex flex-col gap-4">
+        <div
+          id="mobile-navigation"
+          className="pixel-mobile-navigation pixel-card mx-4 mt-3 bg-card p-4 md:hidden"
+        >
+          <nav className="flex flex-col gap-2" aria-label={navigationLabel}>
             {navigation.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="text-muted hover:text-accent transition-colors"
+                className={navigationLinkClassName(link.href)}
               >
                 {link.label}
               </a>
             ))}
-            <LanguageSwitcher locale={locale} className="pt-2" />
-            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
-              <Button variant="primary" size="sm" className="w-full mt-4">
-                {header.connect}
-              </Button>
-            </a>
+            <LanguageSwitcher locale={locale} className="mt-2 self-start" />
           </nav>
         </div>
       )}

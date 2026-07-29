@@ -14,47 +14,83 @@ export function AboutSection({ dictionary }: AboutSectionProps) {
   const { about, personal } = dictionary;
 
   return (
-    <section id="about" className="py-20 md:py-32">
+    <section
+      id="about"
+      className="relative overflow-hidden py-20 md:py-28 lg:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-2 border-y-2 border-foreground bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_24px,var(--color-card)_24px_48px)]"
+      />
+
       <div className="container mx-auto px-6">
         <AnimatedElement>
-          <SectionTitle title={about.title} />
-        </AnimatedElement>
+          <div data-section-reveal-group>
+            <SectionTitle
+              title={about.title}
+              className="mb-12 text-left md:mb-16"
+            />
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <AnimatedElement delay={0.1}>
-            <div className="space-y-6">
-              {personal.bio.map((paragraph, index) => (
-                <p key={index} className="text-muted leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-
-              <div className="flex flex-wrap gap-3 pt-4">
-                {personal.highlights.map((highlight) => (
-                  <Badge key={highlight} variant="accent">
-                    {highlight}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </AnimatedElement>
-
-          <AnimatedElement delay={0.2} direction="right">
-            <div className="relative mx-auto w-64 h-64 md:w-80 md:h-80">
-              <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-2xl" />
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-accent/50 bg-card flex items-center justify-center">
-                <Image
-                  src="/images/Foto profissional minha.png"
-                  alt={personal.name}
-                  fill
-                  sizes="(min-width: 768px) 20rem, 16rem"
-                  className="object-cover object-top"
-                  priority
+            <div className="grid items-center gap-14 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+              <div
+                className="pixel-about-frame relative mx-auto w-full max-w-sm lg:mx-0"
+                data-about-frame
+              >
+                <div
+                  aria-hidden="true"
+                  className="pixel-about-corner pixel-about-corner-start absolute -left-3 -top-3 size-8 border-2 border-foreground bg-accent"
+                  data-about-corner
                 />
+                <div
+                  aria-hidden="true"
+                  className="pixel-about-corner pixel-about-corner-end absolute -bottom-3 -right-3 size-8 border-2 border-foreground bg-[#ffd166]"
+                  data-about-corner
+                />
+                <div className="relative aspect-[3/4] border-2 border-foreground bg-card p-2 shadow-[10px_10px_0_#b9cbe3]">
+                  <div className="relative size-full overflow-hidden border-2 border-foreground bg-[#dcecff]">
+                    <Image
+                      src="/images/Foto profissional minha.png"
+                      alt={personal.name}
+                      fill
+                      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 24rem, calc(100vw - 3rem)"
+                      className="origin-top scale-[1.075] object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-l-4 border-accent pl-5 sm:pl-8">
+                <h3 className="max-w-2xl font-display text-2xl leading-snug font-bold text-foreground sm:text-3xl">
+                  {about.headline}
+                </h3>
+
+                <div className="mt-7 space-y-5">
+                  {personal.bio.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                <ul
+                  className="mt-8 flex flex-wrap gap-3"
+                  aria-label={about.title}
+                >
+                  {personal.highlights.map((highlight) => (
+                    <li key={highlight}>
+                      <Badge variant="accent" className="pixel-motion-badge">
+                        {highlight}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </AnimatedElement>
-        </div>
+          </div>
+        </AnimatedElement>
       </div>
     </section>
   );

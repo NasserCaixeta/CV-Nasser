@@ -8,6 +8,7 @@ export type LocalizedProject = {
   description: string;
   longDescription?: string;
   image?: string;
+  imageAlt?: string;
   technologies: readonly string[];
   githubUrl?: string;
   liveUrl?: string;
@@ -36,11 +37,18 @@ export type Dictionary = {
   };
   hero: {
     greeting: string;
+    eyebrow: string;
     projectsButton: string;
     contactButton: string;
+    scrollHint: string;
+    sceneAriaLabel: string;
     sideLinks: readonly { label: string; href: string }[];
   };
-  about: { title: string };
+  social: {
+    github: { title: string; description: string };
+    linkedin: { title: string; description: string };
+  };
+  about: { title: string; headline: string };
   stack: {
     title: string;
     subtitle: string;
@@ -48,9 +56,23 @@ export type Dictionary = {
   };
   projectsSection: {
     title: string;
+    headline: string;
     featuredTitle: string;
     otherTitle: string;
     githubCta: string;
+  };
+  accessibility: { skipToContent: string };
+  loading: { ariaLabel: string; label: string };
+  notFoundPage: {
+    title: string;
+    description: string;
+    backHome: string;
+  };
+  errorPage: {
+    title: string;
+    description: string;
+    retry: string;
+    backHome: string;
   };
   contact: { title: string; subtitle: string; connect: string };
   header: { connect: string; menuAriaLabel: string };

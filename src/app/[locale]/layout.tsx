@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DocumentLanguage } from "@/components/shared/DocumentLanguage";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, openGraphLocale } from "@/i18n/config";
 
@@ -24,16 +25,23 @@ export async function generateMetadata({
     description: dictionary.metadata.description,
     keywords: [...dictionary.metadata.keywords],
     authors: [{ name: dictionary.personal.name }],
+    alternates: {
+      canonical: `/${localeParam}`,
+      languages: {
+        "pt-BR": "/pt",
+        "en-US": "/en",
+      },
+    },
     openGraph: {
       title: dictionary.metadata.title,
       description: dictionary.metadata.description,
-      url: "https://nassercaixeta.vercel.app",
+      url: `/${localeParam}`,
       siteName: dictionary.metadata.siteName,
       locale: openGraphLocale[localeParam],
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: dictionary.metadata.title,
       description: dictionary.metadata.description,
     },
@@ -51,5 +59,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
 
-  return children;
+  return (
+    <>
+      <DocumentLanguage locale={localeParam} />
+      {children}
+    </>
+  );
 }

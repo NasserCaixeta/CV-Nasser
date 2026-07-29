@@ -1,249 +1,67 @@
-# Portfolio - Nasser Caixeta
+# Portfolio — Nasser Caixeta
 
-Portfólio profissional de **Nasser Caixeta**, desenvolvido para apresentar perfil, habilidades técnicas, projetos, experiências e formas de contato.
+Portfólio profissional de Nasser Caixeta, criado com Next.js e uma identidade visual inspirada em pixel art. O site apresenta perfil, stack, projetos e canais de contato em português e inglês.
 
-O projeto foi construído com foco em **performance**, **design moderno**, **responsividade**, **SEO**, organização de componentes e facilidade de manutenção.
+## Tecnologias
 
-## Visão geral
-
-Este é um site de portfólio pessoal desenvolvido com **Next.js**, **React**, **TypeScript** e **Tailwind CSS**!
-
-A aplicação utiliza o **App Router** do Next.js e uma arquitetura baseada em componentes reutilizáveis, dados centralizados e tipagem forte.
-
-O conteúdo principal do site é alimentado por arquivos TypeScript dentro de `src/data`, facilitando a atualização de informações pessoais, stack técnica, navegação e projetos sem necessidade de alterar diretamente os componentes de interface.
-
-## Tecnologias utilizadas
-
-### Frontend
-
-- **Next.js 16**
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **Framer Motion**
-- **Lucide React**
-
-### Qualidade e desenvolvimento
-
-- **ESLint**
-- **TypeScript strict mode**
-- **Path aliases com `@/`**
-- **PostCSS**
-- **Componentização com React**
-
-### Deploy
-
-- **Vercel**
+- Next.js 16 e React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Vitest e Testing Library
+- Playwright
 
 ## Funcionalidades
 
-- Página inicial com apresentação profissional
-- Seção sobre o desenvolvedor
-- Listagem de tecnologias por categoria
-- Listagem de projetos
-- Página dinâmica de detalhes para cada projeto
-- Seção de contato
-- Links para GitHub e LinkedIn
-- Botão de voltar ao topo
-- Tela de carregamento inicial
-- Interface responsiva
-- Animações com Framer Motion
-- Ícones com Lucide React e Devicons
-- Estrutura preparada para deploy na Vercel
+- Hero responsivo composto por camadas de pixel art
+- Animações ambientais e interação durante a rolagem
+- Piscada animada do personagem
+- Seções de apresentação, stack, projetos e contato
+- Páginas individuais de projetos
+- Conteúdo localizado em português e inglês
+- Chat do portfólio integrado à API da Groq
+- Suporte a `prefers-reduced-motion`
 
-## Arquitetura do projeto
-
-A aplicação segue uma organização modular dentro da pasta `src`, separando responsabilidades entre páginas, componentes, dados, hooks, utilitários e tipos.
-
-```bash
-portfolio/
-├── public/
-│   ├── files/
-│   │   └── curriculo.pdf
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── window.svg
-│
-├── src/
-│   ├── app/
-│   │   ├── projects/
-│   │   │   └── [slug]/
-│   │   │       └── page.tsx
-│   │   ├── favicon.ico
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Footer.tsx
-│   │   │   ├── Header.tsx
-│   │   │   └── ScrollToTop.tsx
-│   │   │
-│   │   ├── sections/
-│   │   │   ├── AboutSection.tsx
-│   │   │   ├── ContactSection.tsx
-│   │   │   ├── HeroSection.tsx
-│   │   │   ├── ProjectsSection.tsx
-│   │   │   └── StackSection.tsx
-│   │   │
-│   │   ├── shared/
-│   │   │   ├── LoadingScreen.tsx
-│   │   │   ├── Logo.tsx
-│   │   │   └── SocialLinks.tsx
-│   │   │
-│   │   └── ui/
-│   │       ├── AnimatedElement.tsx
-│   │       ├── Badge.tsx
-│   │       ├── Button.tsx
-│   │       ├── Card.tsx
-│   │       ├── ProjectCard.tsx
-│   │       ├── SectionTitle.tsx
-│   │       └── TechIcon.tsx
-│   │
-│   ├── data/
-│   │   ├── navigation.ts
-│   │   ├── personal.ts
-│   │   ├── projects.ts
-│   │   └── stack.ts
-│   │
-│   ├── hooks/
-│   │   ├── useInView.ts
-│   │   └── useScrollPosition.ts
-│   │
-│   ├── lib/
-│   │   └── utils.ts
-│   │
-│   └── types/
-│       └── index.ts
-│
-├── eslint.config.mjs
-├── next.config.ts
-├── package.json
-├── package-lock.json
-├── postcss.config.mjs
-├── tsconfig.json
-└── README.md
-```
-
-## Principais diretórios
-
-### `src/app`
-
-Contém as rotas da aplicação usando o **App Router** do Next.js.
-
-- `page.tsx`: página inicial do portfólio
-- `layout.tsx`: layout global da aplicação
-- `projects/[slug]/page.tsx`: rota dinâmica para detalhes dos projetos
-- `globals.css`: estilos globais
-
-### `src/components`
-
-Contém todos os componentes React organizados por responsabilidade.
-
-- `layout`: componentes estruturais, como cabeçalho, rodapé e botão de voltar ao topo
-- `sections`: seções principais da landing page
-- `shared`: componentes compartilhados entre diferentes partes da aplicação
-- `ui`: componentes reutilizáveis de interface
-
-### `src/data`
-
-Contém os dados estáticos utilizados pelo site.
-
-- `personal.ts`: informações pessoais, bio, links e destaques
-- `projects.ts`: lista de projetos exibidos no portfólio
-- `stack.ts`: tecnologias separadas por categoria
-- `navigation.ts`: links de navegação
-
-### `src/hooks`
-
-Hooks personalizados utilizados para comportamento visual e interação.
-
-- `useInView.ts`: controle de elementos visíveis na tela
-- `useScrollPosition.ts`: controle da posição de rolagem
-
-### `src/types`
-
-Centraliza as interfaces TypeScript usadas no projeto.
-
-- `Project`
-- `Technology`
-- `NavLink`
-- `PersonalInfo`
-
-### `src/lib`
-
-Contém funções utilitárias compartilhadas.
-
-## Rotas da aplicação
-
-### Página inicial
+## Estrutura principal
 
 ```text
-/
+src/
+├── app/                    # Rotas, layouts, metadados e API
+├── components/
+│   ├── decorative/        # Cena e efeitos de pixel art
+│   ├── layout/            # Header, footer e navegação
+│   ├── sections/          # Seções da página inicial
+│   ├── shared/            # Componentes compartilhados
+│   └── ui/                # Componentes reutilizáveis
+├── data/                   # Stack técnica
+├── hooks/                  # Estado de animação e rolagem
+├── i18n/                   # Configuração e conteúdo PT/EN
+├── lib/                    # Estado e utilitários
+├── test/                   # Configuração dos testes
+└── types/                  # Tipos compartilhados
+
+public/images/
+├── pixel/                  # Assets otimizados da cena e animações
+└── projects/               # Imagens dos projetos
+
+design-assets/pixel/        # Fontes e intermediários editáveis
+scripts/                    # Geração e validação dos assets
+e2e/                        # Testes funcionais e auditorias visuais
 ```
 
-Renderiza as principais seções do portfólio:
+O conteúdo textual e os projetos ficam em:
 
-- Hero
-- Sobre
-- Stack
-- Projetos
-- Contato
+- `src/i18n/dictionaries/pt.ts`
+- `src/i18n/dictionaries/en.ts`
 
-### Página de projeto
+A stack técnica fica em `src/data/stack.ts`.
 
-```text
-/projects/[slug]
-```
+## Configuração local
 
-Rota dinâmica baseada no `slug` de cada projeto cadastrado em `src/data/projects.ts`.
+Requisitos:
 
-Exemplo:
-
-```text
-/projects/cv-nasser
-```
-
-## Conteúdo dinâmico
-
-Os projetos são definidos em:
-
-```bash
-src/data/projects.ts
-```
-
-Cada projeto segue a interface `Project`, definida em `src/types/index.ts`.
-
-As tecnologias são definidas em:
-
-```bash
-src/data/stack.ts
-```
-
-Cada tecnologia possui uma categoria: `frontend`, `backend` ou `tools`.
-
-As informações pessoais são definidas em:
-
-```bash
-src/data/personal.ts
-```
-
-## Instalação
-
-Clone o repositório:
-
-```bash
-git clone https://github.com/NasserCaixeta/CV-Nasser.git
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd CV-Nasser/portfolio
-```
+- Node.js 20 ou superior
+- npm
 
 Instale as dependências:
 
@@ -251,146 +69,51 @@ Instale as dependências:
 npm install
 ```
 
-## Como rodar localmente
+Crie o arquivo de ambiente:
 
-Inicie o servidor de desenvolvimento:
+```bash
+cp .env.example .env.local
+```
+
+Preencha `GROQ_API_KEY` para habilitar o chat e inicie o projeto:
 
 ```bash
 npm run dev
 ```
 
-Acesse no navegador:
+A aplicação ficará disponível em `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
+## Scripts
 
-## Scripts disponíveis
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera a aplicação para produção |
+| `npm run start` | Executa a build de produção |
+| `npm run lint` | Executa o ESLint |
+| `npm test` | Executa os testes unitários |
+| `npm run test:e2e` | Executa os testes funcionais |
+| `npm run test:hero-assets` | Valida os assets do hero |
+| `npm run test:hero-visual` | Gera a auditoria visual do hero |
+| `npm run build:responsive-panels` | Gera os painéis responsivos |
+| `npm run build:motion-assets` | Gera os sprites animados |
+| `npm run validate:motion-assets` | Valida os sprites |
+| `npm run test:motion-visual` | Gera a auditoria visual das animações |
 
-```bash
-npm run dev
-```
+As imagens produzidas pelas auditorias visuais são temporárias e não fazem parte dos assets finais da aplicação.
 
-Inicia o servidor de desenvolvimento.
+## Rotas
 
-```bash
-npm run build
-```
+- `/pt` — portfólio em português
+- `/en` — portfólio em inglês
+- `/[locale]/projects/[slug]` — detalhes de um projeto
 
-Gera a build de produção.
-
-```bash
-npm run start
-```
-
-Executa a aplicação em modo produção após o build.
-
-```bash
-npm run lint
-```
-
-Executa o ESLint no projeto.
-
-## Build de produção
-
-Para gerar a build:
-
-```bash
-npm run build
-```
-
-Para rodar a versão de produção localmente:
-
-```bash
-npm run start
-```
-
-## Requisitos
-
-Recomendado:
-
-- **Node.js 20+**
-- **npm**
-
-Verifique sua versão do Node com:
-
-```bash
-node -v
-```
-
-## Configurações importantes
-
-### `next.config.ts`
-
-Configura o Next.js, incluindo permissões para imagens remotas utilizadas no projeto.
-
-Atualmente, o projeto permite imagens vindas de:
-
-```text
-cdn.jsdelivr.net
-```
-
-### `tsconfig.json`
-
-O projeto utiliza:
-
-- `strict: true`
-- alias `@/*` apontando para `src/*`
-- suporte ao App Router do Next.js
-- configuração moderna para TypeScript com React
-
-### `eslint.config.mjs`
-
-Configuração do ESLint com presets do Next.js:
-
-- Core Web Vitals
-- TypeScript
-
-## Deploy
-
-O projeto está preparado para deploy na **Vercel**.
-
-Fluxo recomendado:
-
-1. Subir o repositório para o GitHub
-2. Importar o projeto na Vercel
-3. Definir a pasta raiz como:
-
-```text
-portfolio
-```
-
-4. Usar os comandos padrão:
-
-```bash
-npm install
-npm run build
-```
-
-A Vercel detecta automaticamente o Next.js.
-
-## Projetos exibidos
-
-O portfólio apresenta projetos como:
-
-- Portfolio Pessoal
-- Góis-Ticket
-- OrgScraper
-- Forte Asset Manager
-- Análise de Vagas de Pesquisa
-- Crash Recovery System
-- TutorConnect
-- Padaria Costão Website
-- FakePinterest
+As rotas sem idioma são direcionadas para o conteúdo padrão em português.
 
 ## Autor
 
 **Nasser Caixeta**
 
-- GitHub: [NasserCaixeta](https://github.com/NasserCaixeta)
-- LinkedIn: [nasser-caixeta](https://www.linkedin.com/in/nasser-caixeta)
-- Email: nassercaixeta.profissional@gmail.com
-
-## Licença
-
-Este projeto é de uso pessoal e profissional como portfólio de Nasser Caixeta.
+- [GitHub](https://github.com/NasserCaixeta)
+- [LinkedIn](https://www.linkedin.com/in/nasser-caixeta)
+- nassercaixeta.profissional@gmail.com

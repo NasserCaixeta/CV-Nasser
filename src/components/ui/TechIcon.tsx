@@ -35,19 +35,26 @@ export function TechIcon({ name, icon, className }: TechIconProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-2 p-4 rounded-lg glass transition-all duration-300 hover:border-accent/50 hover:glow-accent",
+        "pixel-tech-card group flex min-h-28 flex-col items-center justify-center gap-3 rounded-[2px] border-2 border-border bg-background p-3 shadow-[4px_4px_0_#d9e5f3]",
+        "transition-[transform,box-shadow,border-color,background-color] duration-150 [transition-timing-function:steps(2,end)]",
+        "hover:-translate-y-1 hover:border-accent hover:bg-[#f4f9ff] hover:shadow-[4px_8px_0_#c8daee]",
+        "motion-reduce:transform-none motion-reduce:transition-none",
         className
       )}
     >
-      <Image
-        src={iconUrl}
-        alt={name}
-        width={48}
-        height={48}
-        className="w-12 h-12"
-        unoptimized
-      />
-      <span className="text-sm text-muted">{name}</span>
+      <span className="pixel-tech-icon flex size-14 shrink-0 items-center justify-center border border-border bg-card">
+        <Image
+          src={iconUrl}
+          alt=""
+          width={48}
+          height={48}
+          className="size-10 object-contain transition-[filter] duration-150 [transition-timing-function:steps(2,end)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_5px_rgba(23,104,209,0.55)] motion-reduce:transition-none"
+          unoptimized
+        />
+      </span>
+      <span className="pixel-tech-label text-center font-display text-[10px] leading-4 font-semibold text-muted sm:text-xs">
+        {name}
+      </span>
     </div>
   );
 }

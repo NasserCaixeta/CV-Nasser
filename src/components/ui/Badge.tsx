@@ -8,15 +8,15 @@ interface BadgeProps {
 
 export function Badge({ children, variant = "default", className }: BadgeProps) {
   const variants = {
-    default: "bg-card text-muted border border-border",
-    accent: "bg-accent/10 text-accent border border-accent/20",
-    outline: "border border-border text-foreground",
+    default: "border-border bg-card text-muted",
+    accent: "border-accent/60 bg-accent/10 text-accent",
+    outline: "border-border bg-transparent text-foreground",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium",
+        "inline-flex items-center rounded-[2px] border-2 px-3 py-1 font-display text-xs font-medium uppercase tracking-wide",
         variants[variant],
         className
       )}
