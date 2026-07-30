@@ -29,7 +29,7 @@ const pixel = Tiny5({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nassercaixeta.dev"),
-  title: "Nasser Caixeta | Software Engineer",
+  title: "Nasser Caixeta | Fullstack Developer",
   description:
     "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis. Python, Node.js, React, TypeScript.",
   icons: {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Desenvolvedor Full Stack",
-    "Software Engineer",
+    "Software Developer",
     "Python",
     "Node.js",
     "React",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Nasser Caixeta" }],
   openGraph: {
-    title: "Nasser Caixeta | Software Engineer",
+    title: "Nasser Caixeta | Software Developer",
     description:
       "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis.",
     url: "https://nassercaixeta.dev",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Nasser Caixeta | Software Engineer",
+    title: "Nasser Caixeta | Software Developer",
     description:
       "Desenvolvedor Full Stack especializado em automação, proteção de dados e soluções web escaláveis.",
   },

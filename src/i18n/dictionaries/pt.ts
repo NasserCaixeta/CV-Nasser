@@ -1,11 +1,11 @@
 export const pt = {
   metadata: {
-    title: "Nasser Caixeta | Software Engineer",
+    title: "Nasser Caixeta | Software Developer",
     description:
       "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
     keywords: [
       "Desenvolvedor Full Stack",
-      "Software Engineer",
+      "Software Developer",
       "Inteligência Artificial",
       "Engenharia de Dados",
       "Python",
@@ -24,7 +24,7 @@ export const pt = {
   ],
   personal: {
     name: "Nasser Caixeta",
-    title: "Software Engineer",
+    title: "Software Developer",
     subtitle:
       "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
     secondarySubtitle:
