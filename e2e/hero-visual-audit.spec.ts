@@ -468,6 +468,15 @@ test("captures the complete integrated product at 360x800 without clipping mobil
   await gotoReady(page, { width: 360, height: 800 });
   await expectPanelAsset(page, "panels-mobile-v2.webp");
   await expectIntegratedProductVisible(page);
+
+  await page.evaluate(() => {
+    const hero = document.querySelector<HTMLElement>(".pixel-hero");
+    document.documentElement.style.scrollBehavior = "auto";
+    if (hero) {
+      window.scrollTo(0, Math.max(0, hero.offsetHeight - window.innerHeight));
+    }
+  });
+
   await expectMobilePanelContentUnclipped(page);
 
   const geometry = await readLayerGeometry(page);
@@ -477,6 +486,23 @@ test("captures the complete integrated product at 360x800 without clipping mobil
   await expectNoContentOcclusion(page);
 
   await capture(page, "integrated-mobile-360x800.png");
+});
+
+test("keeps mobile hero actions above the pixel art on compact screens", async ({
+  page,
+}) => {
+  await gotoReady(page, { width: 375, height: 667 });
+
+  const actions = page.locator(".pixel-hero-cta").first().locator("..");
+  const canvas = page.locator(".pixel-hero-canvas");
+  const [actionsBox, canvasBox] = await Promise.all([
+    actions.boundingBox(),
+    canvas.boundingBox(),
+  ]);
+
+  expect(actionsBox).not.toBeNull();
+  expect(canvasBox).not.toBeNull();
+  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(canvasBox!.y);
 });
 
 test("captures integrated mobile hero after its spring settles", async ({

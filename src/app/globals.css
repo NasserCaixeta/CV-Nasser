@@ -698,6 +698,10 @@
 }
 
 @media (max-width: 767px) {
+  .pixel-hero {
+    min-height: max(100svh, 52.5rem);
+  }
+
   .pixel-hero-canvas {
     top: auto;
     bottom: 0;
@@ -729,6 +733,12 @@
     top: 48%;
     width: 98px;
     height: 67px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .pixel-hero {
+    min-height: max(100svh, calc(35rem + 72vw));
   }
 }
 
