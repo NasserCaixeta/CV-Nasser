@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/icon.svg",
-        type: "image/svg+xml",
+        url: "/icon.png",
+        type: "image/png",
       },
     ],
-    shortcut: "/icon.svg",
+    shortcut: "/favicon.ico",
   },
   keywords: [
     "Desenvolvedor Full Stack",

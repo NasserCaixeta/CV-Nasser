@@ -67,10 +67,8 @@
 }
 
 @keyframes pixel-lighthouse {
-  0%, 72% { background-position-x: 0%; }
-  73%, 82% { background-position-x: 50%; }
-  83%, 92% { background-position-x: 100%; }
-  93%, 100% { background-position-x: 0%; }
+  0%, 49.99%, 100% { background-position-x: 50%; }
+  50%, 99.99% { background-position-x: 100%; }
 }
 
 @keyframes pixel-character-blink {
@@ -521,13 +519,13 @@
   }
 
   .pixel-effect-lighthouse {
-    left: 93.6%;
-    top: 27.9%;
+    left: 82.4%;
+    top: -5.8%;
     width: 3.8%;
     aspect-ratio: 67 / 56;
     background-image: url("/images/pixel/motion/lighthouse-sprite.webp");
     background-size: 300% 100%;
-    animation: pixel-lighthouse 4.8s steps(1, end) infinite;
+    animation: pixel-lighthouse 2s steps(1, end) infinite;
   }
 
   .pixel-effect-terminal {
@@ -571,6 +569,10 @@
   [data-ambient-motion="static"] .pixel-ambient-effect {
     animation: none;
     background-position-x: 0%;
+  }
+
+  [data-ambient-motion="static"] .pixel-effect-lighthouse {
+    background-position-x: 50%;
   }
 
   .pixel-hero-layer {
@@ -708,6 +710,11 @@
     left: 50%;
     width: 178%;
     transform: translateX(-57.4%);
+  }
+
+  .pixel-effect-lighthouse {
+    left: 81.7%;
+    top: 27.5%;
   }
 
   .pixel-effect-terminal-api {
