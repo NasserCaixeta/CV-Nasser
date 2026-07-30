@@ -159,6 +159,24 @@
   }
 }
 
+@keyframes pixel-cloud-mobile-to-right {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 80%), 0, 0);
+  }
+}
+
+@keyframes pixel-cloud-mobile-to-left {
+  from {
+    transform: translate3d(calc(100vw + 20%), 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -799,11 +817,13 @@
   .pixel-cloud-wide {
     top: 17%;
     width: 47%;
+    animation-name: pixel-cloud-mobile-to-right;
   }
 
   .pixel-cloud-small {
     top: 63%;
     width: 24%;
+    animation-name: pixel-cloud-mobile-to-left;
   }
 
   .pixel-effect-lighthouse {
