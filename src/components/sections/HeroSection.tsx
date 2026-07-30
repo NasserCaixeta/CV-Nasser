@@ -61,7 +61,7 @@ export function HeroSection({ dictionary }: HeroSectionProps) {
         </div>
       </div>
 
-      <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
+      <div className="pixel-scroll-hint absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
         <a
           href="#about"
           className="focus-pixel flex items-center gap-2 whitespace-nowrap border-2 border-transparent px-3 py-2 font-display text-[10px] uppercase tracking-wider text-foreground hover:text-accent"

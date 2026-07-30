@@ -4,8 +4,8 @@ import { generateMetadata as generateLocaleMetadata } from "./[locale]/layout";
 
 vi.mock("next/font/google", () => ({
   DM_Sans: () => ({ variable: "--font-dm-sans" }),
-  Pixelify_Sans: () => ({ variable: "--font-pixel" }),
   Sora: () => ({ variable: "--font-sora" }),
+  Tiny5: () => ({ variable: "--font-pixel" }),
 }));
 
 describe("site metadata", () => {

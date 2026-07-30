@@ -796,6 +796,10 @@
     min-height: max(100svh, 52.5rem);
   }
 
+  .pixel-scroll-hint {
+    left: calc(50% + clamp(18px, 5vw, 20px));
+  }
+
   .pixel-hero-canvas {
     top: auto;
     bottom: 0;
@@ -854,6 +858,12 @@
     top: 48%;
     width: 98px;
     height: 67px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pixel-scroll-hint {
+    bottom: 5.25rem;
   }
 }
 

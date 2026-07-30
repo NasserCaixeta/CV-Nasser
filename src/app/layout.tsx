@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Pixelify_Sans, Sora } from "next/font/google";
+import { DM_Sans, Sora, Tiny5 } from "next/font/google";
 import { headers } from "next/headers";
 import { htmlLang } from "@/i18n/config";
 import {
@@ -20,7 +20,8 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const pixel = Pixelify_Sans({
+const pixel = Tiny5({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-pixel",
   display: "swap",
