@@ -141,6 +141,24 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes pixel-cloud-to-right {
+  from {
+    transform: translate3d(-120%, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 120%), 0, 0);
+  }
+}
+
+@keyframes pixel-cloud-to-left {
+  from {
+    transform: translate3d(calc(100vw + 20%), 0, 0);
+  }
+  to {
+    transform: translate3d(-130%, 0, 0);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -250,6 +268,61 @@
 
   .pixel-hero-tall-background {
     display: none;
+  }
+
+  .pixel-hero-mobile-background-canvas {
+    display: none;
+  }
+
+  .pixel-cloud-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .pixel-cloud {
+    position: absolute;
+    left: 0;
+    display: block;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .pixel-cloud-layer[data-ambient-motion="running"] .pixel-cloud {
+    will-change: transform;
+  }
+
+  .pixel-cloud-wide {
+    top: 15%;
+    width: 22%;
+    animation: pixel-cloud-to-right 18s linear -7s infinite;
+  }
+
+  .pixel-cloud-small {
+    top: 44%;
+    width: 9%;
+    animation: pixel-cloud-to-left 24s linear -17s infinite;
+  }
+
+  .pixel-cloud-layer[data-ambient-motion="paused"] .pixel-cloud {
+    animation-play-state: paused;
+  }
+
+  .pixel-cloud-layer[data-ambient-motion="static"] .pixel-cloud {
+    animation: none;
+  }
+
+  .pixel-cloud-layer[data-ambient-motion="static"] .pixel-cloud-wide {
+    left: 12%;
+    transform: none;
+  }
+
+  .pixel-cloud-layer[data-ambient-motion="static"] .pixel-cloud-small {
+    left: 70%;
+    transform: none;
   }
 
   .pixel-hero-canvas {
@@ -650,6 +723,7 @@
     animation: none !important;
   }
 
+  .pixel-cloud,
   .pixel-ambient-effect,
   .pixel-hero-copy-arrival,
   .pixel-hero-cta,
@@ -710,6 +784,26 @@
     left: 50%;
     width: 178%;
     transform: translateX(-57.4%);
+  }
+
+  .pixel-hero-mobile-background-canvas {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: block;
+    width: 178%;
+    aspect-ratio: 1942 / 809;
+    transform: translateX(-57.4%);
+  }
+
+  .pixel-cloud-wide {
+    top: 17%;
+    width: 47%;
+  }
+
+  .pixel-cloud-small {
+    top: 63%;
+    width: 24%;
   }
 
   .pixel-effect-lighthouse {

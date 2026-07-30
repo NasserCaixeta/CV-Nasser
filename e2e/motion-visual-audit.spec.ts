@@ -168,6 +168,94 @@ test("captures animated hero at 360x800", async ({ page }) => {
   });
 });
 
+test("moves both clouds in opposite directions with approved timing", async ({
+  page,
+}) => {
+  await gotoReady(page, { width: 1440, height: 900 });
+
+  const wide = page.locator(".pixel-cloud-wide");
+  const small = page.locator(".pixel-cloud-small");
+
+  await expect(wide).toHaveCSS("animation-duration", "18s");
+  await expect(wide).toHaveCSS("animation-delay", "-7s");
+  await expect(small).toHaveCSS("animation-duration", "24s");
+  await expect(small).toHaveCSS("animation-delay", "-17s");
+
+  const readTranslateX = (selector: string) =>
+    page.locator(selector).evaluate((element) => {
+      const transform = getComputedStyle(element).transform;
+      return transform === "none"
+        ? 0
+        : new DOMMatrixReadOnly(transform).m41;
+    });
+
+  const wideStart = await readTranslateX(".pixel-cloud-wide");
+  const smallStart = await readTranslateX(".pixel-cloud-small");
+  await page.waitForTimeout(350);
+  const wideEnd = await readTranslateX(".pixel-cloud-wide");
+  const smallEnd = await readTranslateX(".pixel-cloud-small");
+
+  expect(wideEnd).toBeGreaterThan(wideStart);
+  expect(smallEnd).toBeLessThan(smallStart);
+});
+
+test("keeps simultaneous cloud absence within two seconds", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await gotoReady(page, viewport);
+
+    const maxHiddenMs = await page.evaluate(async () => {
+      const scene = document.querySelector<HTMLElement>(".pixel-hero-scene");
+      const clouds = Array.from(
+        document.querySelectorAll<HTMLElement>(".pixel-cloud"),
+      );
+
+      if (!scene || clouds.length !== 2) {
+        throw new Error("Cloud scene is incomplete.");
+      }
+
+      const animations = clouds.map((cloud) => {
+        const animation = cloud.getAnimations()[0];
+        if (!animation) throw new Error("Cloud animation is missing.");
+        animation.pause();
+        return animation;
+      });
+
+      let currentHiddenMs = 0;
+      let maximumHiddenMs = 0;
+
+      for (let time = 0; time <= 72_000; time += 250) {
+        for (const animation of animations) animation.currentTime = time;
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => resolve()),
+        );
+
+        const sceneBox = scene.getBoundingClientRect();
+        const anyVisible = clouds.some((cloud) => {
+          const box = cloud.getBoundingClientRect();
+          return (
+            box.right > sceneBox.left &&
+            box.left < sceneBox.right &&
+            box.bottom > sceneBox.top &&
+            box.top < sceneBox.bottom
+          );
+        });
+
+        currentHiddenMs = anyVisible ? 0 : currentHiddenMs + 250;
+        maximumHiddenMs = Math.max(maximumHiddenMs, currentHiddenMs);
+      }
+
+      return maximumHiddenMs;
+    });
+
+    expect(maxHiddenMs).toBeLessThanOrEqual(2_000);
+  }
+});
+
 test("pauses hero effects outside the viewport", async ({ page }) => {
   await gotoReady(page, { width: 1440, height: 900 });
   await page.locator("#projects").scrollIntoViewIfNeeded();
@@ -184,6 +272,12 @@ test("pauses hero effects outside the viewport", async ({ page }) => {
   );
 
   expect(second).toBe(first);
+
+  const clouds = page.locator(".pixel-cloud");
+  await expect(clouds).toHaveCount(2);
+  for (const cloud of await clouds.all()) {
+    await expect(cloud).toHaveCSS("animation-play-state", "paused");
+  }
 });
 
 test("keeps all effects static with reduced motion", async ({ page }) => {
@@ -209,6 +303,31 @@ test("keeps all effects static with reduced motion", async ({ page }) => {
     nodes.map((node) => getComputedStyle(node).backgroundPosition),
   );
   expect(second).toEqual(first);
+
+  const wideCloud = page.locator(".pixel-cloud-wide");
+  const smallCloud = page.locator(".pixel-cloud-small");
+  await expect(wideCloud).toHaveCSS("animation-name", "none");
+  await expect(smallCloud).toHaveCSS("animation-name", "none");
+
+  const staticPositions = await page.locator(".pixel-hero-scene").evaluate(
+    (scene) => {
+      const sceneBox = scene.getBoundingClientRect();
+      const wideBox = scene
+        .querySelector<HTMLElement>(".pixel-cloud-wide")!
+        .getBoundingClientRect();
+      const smallBox = scene
+        .querySelector<HTMLElement>(".pixel-cloud-small")!
+        .getBoundingClientRect();
+
+      return {
+        wideRatio: (wideBox.left - sceneBox.left) / sceneBox.width,
+        smallRatio: (smallBox.left - sceneBox.left) / sceneBox.width,
+      };
+    },
+  );
+
+  expect(staticPositions.wideRatio).toBeCloseTo(0.12, 2);
+  expect(staticPositions.smallRatio).toBeCloseTo(0.7, 2);
 
   await page.screenshot({
     path: path.join(auditDir, "integrated-reduced-motion.png"),

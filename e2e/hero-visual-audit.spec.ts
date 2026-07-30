@@ -15,6 +15,12 @@ type LayerGeometry = {
   scene: { x: number; y: number; width: number; height: number };
   canvas: { x: number; y: number; width: number; height: number };
   background: { x: number; y: number; width: number; height: number };
+  mobileBackgroundCanvas: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
   foreground: { x: number; y: number; width: number; height: number };
   center: { x: number; y: number; width: number; height: number };
   backgroundKind: "desktop-tall" | "mobile-canvas";
@@ -81,6 +87,23 @@ async function gotoReady(
           }),
         ),
       { message: "all hero layers should be decoded before capture" },
+    )
+    .toBe(true);
+  await expect(page.locator("[data-pixel-cloud]")).toHaveCount(2);
+  await expect
+    .poll(
+      () =>
+        page.locator("[data-pixel-cloud]").evaluateAll((images) =>
+          images.every((image) => {
+            const asset = image as HTMLImageElement;
+            return (
+              asset.complete &&
+              asset.naturalWidth > 0 &&
+              asset.naturalHeight > 0
+            );
+          }),
+        ),
+      { message: "both cloud assets should be decoded before capture" },
     )
     .toBe(true);
   await page.evaluate(() => document.fonts.ready);
@@ -188,6 +211,9 @@ async function readLayerGeometry(page: Page): Promise<LayerGeometry> {
     };
     const scene = getElement(".pixel-hero-scene");
     const canvas = getElement(".pixel-hero-canvas");
+    const mobileBackgroundCanvas = getElement(
+      ".pixel-hero-mobile-background-canvas",
+    );
     const desktopBackground = getElement(".pixel-hero-tall-background");
     const mobileBackground = getElement(".pixel-layer-background");
     const usesDesktopBackground =
@@ -202,6 +228,7 @@ async function readLayerGeometry(page: Page): Promise<LayerGeometry> {
       scene: asBox(scene),
       canvas: asBox(canvas),
       background: asBox(background),
+      mobileBackgroundCanvas: asBox(mobileBackgroundCanvas),
       foreground: asBox(foreground),
       center: asBox(center),
       backgroundKind: usesDesktopBackground
@@ -226,6 +253,8 @@ function expectFixedOuterLayers(geometry: LayerGeometry) {
   closeTo(geometry.foreground.height, geometry.canvas.height);
 
   if (geometry.backgroundKind === "desktop-tall") {
+    expect(geometry.mobileBackgroundCanvas.width).toBe(0);
+    expect(geometry.mobileBackgroundCanvas.height).toBe(0);
     closeTo(geometry.background.x, geometry.canvas.x);
     closeTo(geometry.background.width, geometry.canvas.width);
     closeTo(
@@ -244,6 +273,16 @@ function expectFixedOuterLayers(geometry: LayerGeometry) {
   closeTo(geometry.background.y, geometry.canvas.y);
   closeTo(geometry.background.width, geometry.canvas.width);
   closeTo(geometry.background.height, geometry.canvas.height);
+  closeTo(geometry.mobileBackgroundCanvas.x, geometry.background.x);
+  closeTo(geometry.mobileBackgroundCanvas.y, geometry.background.y);
+  closeTo(
+    geometry.mobileBackgroundCanvas.width,
+    geometry.background.width,
+  );
+  closeTo(
+    geometry.mobileBackgroundCanvas.height,
+    geometry.background.height,
+  );
 }
 
 function expectCenterGroupAligned(geometry: LayerGeometry) {
@@ -503,6 +542,8 @@ test("keeps mobile hero actions above the pixel art on compact screens", async (
   expect(actionsBox).not.toBeNull();
   expect(canvasBox).not.toBeNull();
   expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(canvasBox!.y);
+  await expect(page.locator("[data-pixel-cloud]")).toHaveCount(2);
+  await capture(page, "integrated-mobile-375x667-clouds.png");
 });
 
 test("captures integrated mobile hero after its spring settles", async ({

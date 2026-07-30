@@ -64,6 +64,8 @@ describe("PixelHeroScene", () => {
     ).toEqual([
       "/images/pixel/hero/background-tall-desktop-v3.webp",
       "/images/pixel/hero/background-clean.webp",
+      "/images/pixel/motion/cloud-wide.webp",
+      "/images/pixel/motion/cloud-small.webp",
       "/images/pixel/hero/center-island-v2.webp",
       "/images/pixel/hero/character-desk-v2.webp",
       "/images/pixel/hero/panels-desktop-base-v3.webp",
@@ -97,6 +99,15 @@ describe("PixelHeroScene", () => {
     const blink = container.querySelector<HTMLElement>(
       "[data-pixel-effect='blink']",
     );
+    const mobileBackground = container.querySelector<HTMLElement>(
+      ".pixel-hero-mobile-background-canvas",
+    );
+    const cloudLayer = container.querySelector<HTMLElement>(
+      ".pixel-cloud-layer",
+    );
+    const canvas = container.querySelector<HTMLElement>(
+      ".pixel-hero-canvas",
+    );
 
     if (
       !group ||
@@ -109,11 +120,28 @@ describe("PixelHeroScene", () => {
       !source ||
       !leftPanelGroup ||
       !leftPanels ||
-      !blink
+      !blink ||
+      !mobileBackground ||
+      !cloudLayer ||
+      !canvas
     ) {
       throw new Error("A arquitetura de camadas do hero está incompleta.");
     }
 
+    expect(mobileBackground).toContainElement(background);
+    expect(canvas.contains(background)).toBe(false);
+    expect(cloudLayer).toHaveAttribute(
+      "data-ambient-motion",
+      expect.stringMatching(/running|paused|static/),
+    );
+    expect(
+      mobileBackground.compareDocumentPosition(cloudLayer) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      cloudLayer.compareDocumentPosition(canvas) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(source).toHaveAttribute(
       "srcset",
       "/images/pixel/hero/panels-mobile-v2.webp",

@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { PixelAmbientEffects } from "./PixelAmbientEffects";
+import { PixelCloudLayer } from "./PixelCloudLayer";
 import { useAmbientMotionState } from "@/hooks/useAmbientMotionState";
 
 interface PixelHeroSceneProps {
@@ -64,7 +65,10 @@ export function PixelHeroScene({ ariaLabel }: PixelHeroSceneProps) {
         priority
         className="pixel-hero-tall-background"
       />
-      <div className="pixel-hero-canvas" aria-hidden="true">
+      <div
+        className="pixel-hero-mobile-background-canvas"
+        aria-hidden="true"
+      >
         <Image
           src="/images/pixel/hero/background-clean.webp"
           alt=""
@@ -74,6 +78,11 @@ export function PixelHeroScene({ ariaLabel }: PixelHeroSceneProps) {
           priority
           className="pixel-hero-layer pixel-layer-background"
         />
+      </div>
+
+      <PixelCloudLayer motionState={ambientMotionState} />
+
+      <div className="pixel-hero-canvas" aria-hidden="true">
         <PixelAmbientEffects
           scope="background"
           motionState={ambientMotionState}

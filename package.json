@@ -14,7 +14,9 @@
     "test:hero-visual": "playwright test --config=playwright.hero-visual.config.ts",
     "build:responsive-panels": "node scripts/hero-assets/build-responsive-panels.mjs",
     "build:motion-assets": "node scripts/motion-assets/build-motion-sprites.mjs",
+    "build:cloud-assets": "node scripts/motion-assets/build-cloud-assets.mjs",
     "validate:motion-assets": "node scripts/motion-assets/validate-motion-sprites.mjs",
+    "validate:cloud-assets": "node scripts/motion-assets/validate-cloud-assets.mjs",
     "test:motion-visual": "playwright test --config=playwright.motion-visual.config.ts"
   },
   "dependencies": {
@@ -39,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "jsdom": "26.1.0",
+    "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "3.2.4"
