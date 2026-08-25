@@ -190,6 +190,26 @@ export const en = {
       liveUrl: "https://prospect-umber.vercel.app",
     },
     {
+      slug: "air-piano",
+      title: "Air Piano",
+      description:
+        "A computer vision instrument that interprets webcam hand gestures and turns them into polyphonic notes in real time.",
+      longDescription:
+        "Air Piano is a computer vision application that runs entirely in the browser. The webcam captures movement without sending images to a server, and MediaPipe identifies the 21 landmarks on each hand. Motion stabilization, calibration, hysteresis, and independent state machines interpret every finger and convert gestures into musical events. Tone.js produces the audio, and the architecture separates vision, gestures, musical mapping, synthesis, and Canvas rendering. Automated tests cover jitter, tracking loss, multiple hands, keyboard paging, and note control.",
+      technologies: ["Computer Vision", "TypeScript", "MediaPipe", "Tone.js", "Canvas API", "Vitest"],
+      githubUrl: "https://github.com/NasserCaixeta/Virtual_Piano",
+    },
+    {
+      slug: "feira-no-ponto",
+      title: "Feira no Ponto",
+      description:
+        "A mobile app that brings inventory control, sales registration, and reporting together for small merchants.",
+      longDescription:
+        "Feira no Ponto organizes the daily operation of small merchants in a mobile application. Authenticated users can create and edit products, monitor inventory, register sales, and review reports. The application is built with React Native and Expo, uses native navigation, and integrates Firebase Authentication and Firestore for identity and data persistence.",
+      technologies: ["React Native", "Expo", "JavaScript", "Firebase", "Firestore"],
+      githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
+    },
+    {
       slug: "advocacia-pedro-ribeiro",
       title: "Pedro Ribeiro Law Firm",
       description:
@@ -201,14 +221,25 @@ export const en = {
       liveUrl: "https://projeto-advocacia-pedro-silva.vercel.app",
     },
     {
+      slug: "barba-rock",
+      title: "Barba & Rock",
+      description:
+        "A barbershop digital experience combining an editorial identity, service catalog, and demonstration booking flow.",
+      longDescription:
+        "Barba & Rock is a conceptual landing page with a visual language inspired by concert posters. The experience includes responsive navigation, a mobile menu, service catalog, team profiles, reviews, parallax, and a demonstration booking flow with preselected services and professionals. The interface respects reduced-motion preferences and is validated through component and E2E tests across different viewport sizes.",
+      technologies: ["React", "Vite", "JavaScript", "Vitest", "Playwright"],
+      githubUrl: "https://github.com/NasserCaixeta/template-barbearia",
+      liveUrl: "https://template-barbearia-umber.vercel.app",
+    },
+    {
       slug: "gois-ticket",
       title: "Góis-Ticket",
       description:
-        "A support hub that helps IT teams track requests, priorities, and resolutions with greater clarity.",
+        "A support hub prototype with authentication, a dashboard, user profiles, and request tracking.",
       longDescription:
-        "Góis-Ticket centralizes support requests and gives teams a clear view of statuses, priorities, and resolutions. Its dashboard improves visibility into the service workflow and reduces manual follow-up through a web interface, Node.js services, and MongoDB persistence.",
-      technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
-      githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
+        "Góis-Ticket explores the experience of a support hub through a web interface. The prototype brings together login, registration, dashboard, profile, and user ticket screens, organized with dedicated routes and React components. It shows the evolution from an initial HTML and CSS version into a single-page application built with React Router and Vite.",
+      technologies: ["React", "JavaScript", "React Router", "Vite"],
+      githubUrl: "https://github.com/NasserCaixeta/PI2-REACT",
     },
     {
       slug: "forte-asset-manager",
@@ -238,15 +269,6 @@ export const en = {
         "OrgScraper visits company websites, gathers information about their business and services, and delivers an analysis ready for prospecting. Built with Python, BeautifulSoup, and Flask, it reduces manual research time and helps sales teams enter each conversation with better context.",
       technologies: ["Python", "BeautifulSoup", "Flask", "React"],
       githubUrl: "https://github.com/NasserCaixeta/desafiobna",
-    },
-    {
-      slug: "tutor-connect",
-      title: "TutorConnect",
-      description: "A space that brings students and teachers together and makes it easier to find, compare, and schedule private lessons.",
-      longDescription:
-        "TutorConnect offers a teacher catalog so students can find the profile that best matches their needs and communicate directly to arrange lessons. The experience shortens the path from discovery to scheduling through a simple flow.",
-      technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
-      githubUrl: "https://github.com/NasserCaixeta/PI2-REACT",
     },
     {
       slug: "data-analysis-project",

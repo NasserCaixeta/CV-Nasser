@@ -33,10 +33,15 @@ describe("localized project page", () => {
 
   it("keeps all localized project routes in static params", async () => {
     const params = await generateStaticParams();
+    const expectedRouteCount =
+      getDictionary("pt").projects.length + getDictionary("en").projects.length;
 
-    expect(params).toHaveLength(28);
+    expect(params).toHaveLength(expectedRouteCount);
     expect(params).toContainEqual({ locale: "pt", slug: "nota-tecnica" });
     expect(params).toContainEqual({ locale: "en", slug: "nota-tecnica" });
+    expect(params).toContainEqual({ locale: "pt", slug: "air-piano" });
+    expect(params).toContainEqual({ locale: "en", slug: "feira-no-ponto" });
+    expect(params).toContainEqual({ locale: "pt", slug: "barba-rock" });
   });
 
   it.each([

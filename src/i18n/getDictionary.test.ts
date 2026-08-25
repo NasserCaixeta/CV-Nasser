@@ -27,4 +27,28 @@ describe("localized portfolio content", () => {
       expect(getOtherProjects(locale).length).toBeGreaterThan(0);
     },
   );
+
+  it.each(["pt", "en"] as const)(
+    "keeps the public project links aligned with their implementations for %s",
+    (locale) => {
+      const projects = getDictionary(locale).projects;
+      const projectBySlug = new Map(
+        projects.map((project) => [project.slug, project]),
+      );
+
+      expect(projectBySlug.get("gois-ticket")?.githubUrl).toBe(
+        "https://github.com/NasserCaixeta/PI2-REACT",
+      );
+      expect(projectBySlug.get("feira-no-ponto")?.githubUrl).toBe(
+        "https://github.com/NasserCaixeta/PI3-FrontEnd",
+      );
+      expect(projectBySlug.get("air-piano")?.githubUrl).toBe(
+        "https://github.com/NasserCaixeta/Virtual_Piano",
+      );
+      expect(projectBySlug.get("barba-rock")?.githubUrl).toBe(
+        "https://github.com/NasserCaixeta/template-barbearia",
+      );
+      expect(projectBySlug.has("tutor-connect")).toBe(false);
+    },
+  );
 });
