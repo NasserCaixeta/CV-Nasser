@@ -128,5 +128,15 @@
   }
   @media (max-width: 420px) {
     .live { display: none; }
+    .mail { font-size: 12.5px; }
+  }
+  /* phones in landscape: the hero card must fit a ~360px-tall viewport */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .panel { align-items: flex-start; padding-top: 12px; padding-bottom: 24px; }
+    .card { padding: 18px 22px; }
+    h1 { font-size: clamp(34px, 6vw, 52px); margin-bottom: 10px; }
+    .k { margin-bottom: 8px; }
+    .lead { font-size: 15px; line-height: 1.45; margin-bottom: 14px; }
+    .scroll-hint { display: none; }
   }
 }
