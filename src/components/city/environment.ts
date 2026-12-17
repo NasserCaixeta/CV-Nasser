@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import type { Device } from "./constants";
 
 /** Sky dome: deep violet with a sodium/magenta glow near the horizon (city light pollution). */
@@ -66,91 +65,24 @@ const CEL = `
     vec3 ds = reflectedLight.directSpecular; float ls = max(max(ds.r, ds.g), ds.b);
     if (ls > 1e-4) reflectedLight.directSpecular = ds * (smoothstep(0.25, 0.32, ls) * 1.4 / ls); }`;
 
-export interface WetStreet {
-  reflector: Reflector;
-  /** Cel-shade a material; `wet` > 0 also mixes in the street reflection. */
-  toonify(material: THREE.Material, wet?: number): void;
-  resize(width: number, height: number): void;
-  dispose(): void;
+export interface ToonShading {
+  /** Cel-shade a material (direct light in a few flat bands). */
+  toonify(material: THREE.Material): void;
 }
 
-export function createWetStreet(scene: THREE.Scene, device: Device): WetStreet {
-  const rw = device.mobile ? 0.35 : 0.5;
-  const reflector = new Reflector(new THREE.PlaneGeometry(40, 320), {
-    textureWidth: window.innerWidth * rw,
-    textureHeight: window.innerHeight * rw,
-    clipBias: 0.003,
-    color: 0xffffff,
-  });
-  reflector.rotation.x = -Math.PI / 2;
-  reflector.position.set(0, 0.02, -100);
-  const reflectorMaterial = reflector.material as THREE.ShaderMaterial;
-  reflectorMaterial.colorWrite = false;
-  reflectorMaterial.depthWrite = false;
-  reflector.renderOrder = -10;
-  scene.add(reflector);
-  reflector.updateMatrixWorld();
-
-  const reflInv = reflector.matrixWorld.clone().invert();
-  const rtex: { value: THREE.Texture } = { value: reflector.getRenderTarget().texture };
-  const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
-  blank.needsUpdate = true;
-  // while the reflector renders its own pass, wet materials must not sample the target being written
-  const original = reflector.onBeforeRender;
-  reflector.onBeforeRender = function (this: Reflector, ...args: Parameters<THREE.Object3D["onBeforeRender"]>) {
-    rtex.value = blank;
-    original.apply(this, args);
-    rtex.value = reflector.getRenderTarget().texture;
-  };
-
+export function createToonShading(): ToonShading {
   const patched = new Set<THREE.Material>();
-
-  function toonify(mat: THREE.Material, wet = 0) {
-    if (patched.has(mat) || !(mat instanceof THREE.MeshStandardMaterial)) return;
-    patched.add(mat);
-    if (wet) mat.envMapIntensity = 0.6;
-    mat.onBeforeCompile = (sh) => {
-      sh.fragmentShader = sh.fragmentShader.replace(
-        "#include <lights_fragment_end>",
-        "#include <lights_fragment_end>\n" + CEL,
-      );
-      if (!wet) return;
-      sh.uniforms.tRefl = rtex;
-      sh.uniforms.uTM = reflectorMaterial.uniforms.textureMatrix;
-      sh.uniforms.uRInv = { value: reflInv };
-      sh.uniforms.uStr = { value: wet };
-      sh.vertexShader = sh.vertexShader
-        .replace("#include <common>", "#include <common>\nuniform mat4 uTM; uniform mat4 uRInv; varying vec4 vRefl;")
-        .replace(
-          "#include <worldpos_vertex>",
-          "#include <worldpos_vertex>\nvRefl = uTM * uRInv * modelMatrix * vec4(transformed,1.0);",
-        );
-      sh.fragmentShader = sh.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform sampler2D tRefl; uniform float uStr; varying vec4 vRefl;")
-        .replace(
-          "#include <opaque_fragment>",
-          `
-        { vec2 ruv = vRefl.xy / vRefl.w + normal.xy * 0.045;
-          vec3 refl = texture2D(tRefl, ruv).rgb;
-          float wet = pow(clamp(1.0 - roughnessFactor, 0.0, 1.0), 2.2);
-          float NdV = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
-          float fr = 0.25 + 0.75 * pow(1.0 - NdV, 4.0);
-          outgoingLight += refl * wet * fr * uStr; }
-        #include <opaque_fragment>`,
-        );
-    };
-    mat.needsUpdate = true;
-  }
-
   return {
-    reflector,
-    toonify,
-    resize(width, height) {
-      reflector.getRenderTarget().setSize(width * rw, height * rw);
-    },
-    dispose() {
-      blank.dispose();
-      reflector.dispose();
+    toonify(mat) {
+      if (patched.has(mat) || !(mat instanceof THREE.MeshStandardMaterial)) return;
+      patched.add(mat);
+      mat.onBeforeCompile = (sh) => {
+        sh.fragmentShader = sh.fragmentShader.replace(
+          "#include <lights_fragment_end>",
+          "#include <lights_fragment_end>\n" + CEL,
+        );
+      };
+      mat.needsUpdate = true;
     },
   };
 }

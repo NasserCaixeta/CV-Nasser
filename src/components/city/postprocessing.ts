@@ -15,7 +15,7 @@ interface PostOptions {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   device: Device;
-  /** Objects hidden from the depth/mask passes (reflector, rain, steam, fliers). */
+  /** Objects hidden from the depth/mask passes (rain, steam, fliers). */
   hidden: () => THREE.Object3D[];
   hasHero: () => boolean;
 }

@@ -1,12 +1,12 @@
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Device } from "./constants";
-import type { WetStreet } from "./environment";
+import type { ToonShading } from "./environment";
 
 interface CityContext {
   scene: THREE.Scene;
   renderer: THREE.WebGLRenderer;
-  street: WetStreet;
+  toon: ToonShading;
   device: Device;
 }
 
@@ -16,7 +16,7 @@ export interface CityHandle {
   dispose(): void;
 }
 
-export function buildCity(gltf: GLTF, { scene, renderer, street, device }: CityContext): CityHandle {
+export function buildCity(gltf: GLTF, { scene, renderer, toon, device }: CityContext): CityHandle {
   const city = gltf.scene;
   const steamPoints: THREE.Vector3[] = [];
   const flicker: THREE.MeshStandardMaterial[] = [];
@@ -31,7 +31,7 @@ export function buildCity(gltf: GLTF, { scene, renderer, street, device }: CityC
     for (const m of materials) {
       if (!(m instanceof THREE.MeshStandardMaterial)) continue;
       const n = m.name || "";
-      street.toonify(m, n === "Road_Wet" ? 1.25 : n === "Sidewalk_Wet" ? 0.7 : 0);
+      toon.toonify(m);
       if (n.startsWith("Neon_") && Math.random() < 0.5 && !flicker.includes(m)) flicker.push(m);
       // Same as the sketch: this runs once per mesh, so a shared facade material is boosted per use.
       // The look was tuned with this behavior, so it is kept on purpose.
@@ -65,9 +65,7 @@ export function buildCity(gltf: GLTF, { scene, renderer, street, device }: CityC
   const cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
   const cubeCamera = new THREE.CubeCamera(0.5, 400, cubeRT);
   cubeCamera.position.set(0, 6, -60);
-  street.reflector.visible = false;
   cubeCamera.update(renderer, scene);
-  street.reflector.visible = true;
   const envRT = pmrem.fromCubemap(cubeRT.texture);
   scene.environment = envRT.texture;
   scene.environmentIntensity = 0.9;

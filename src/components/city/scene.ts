@@ -4,7 +4,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { getScrollFraction } from "@/lib/scroll";
 import { CITY_ASSETS, detectDevice } from "./constants";
 import { SIDEWALK_Y, WALK_X, createChoreography } from "./choreography";
-import { addLights, addSky, createWetStreet } from "./environment";
+import { addLights, addSky, createToonShading } from "./environment";
 import { buildCity, type CityHandle } from "./city";
 import { buildHero, type HeroHandle } from "./hero";
 import { createFliers, createRain, createSteam } from "./effects";
@@ -67,7 +67,7 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
 
     addSky(scene);
     const lights = addLights(scene, device);
-    const street = createWetStreet(scene, device);
+    const toon = createToonShading();
     const rain = createRain(scene, device);
     const fliers = createFliers(scene, device);
     let steam: ReturnType<typeof createSteam> | null = null;
@@ -79,7 +79,7 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
       scene,
       camera,
       device,
-      hidden: () => [street.reflector, ...rain.objects, ...(steam?.objects ?? []), ...fliers.objects],
+      hidden: () => [...rain.objects, ...(steam?.objects ?? []), ...fliers.objects],
       hasHero: () => hero !== null,
     });
     const choreography = createChoreography(camera, device);
@@ -147,7 +147,6 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
       const h = window.innerHeight;
       renderer.setSize(w, h, false);
       post.resize(w, h);
-      street.resize(w, h);
       camera.aspect = w / h;
       camera.fov = w / h < 0.8 ? 68 : 52;
       camera.updateProjectionMatrix();
@@ -169,7 +168,7 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     Promise.all([load(CITY_ASSETS.city), characterLoad])
       .then(([cityGltf, heroGltf]) => {
         if (disposed) return;
-        city = buildCity(cityGltf, { scene, renderer, street, device });
+        city = buildCity(cityGltf, { scene, renderer, toon, device });
         hero = heroGltf ? buildHero(heroGltf, scene) : null;
         steam = createSteam(scene, city.steamPoints);
         callbacks.onReady();
@@ -190,7 +189,6 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
         hero?.dispose();
         city?.dispose();
         post.dispose();
-        street.dispose();
         disposeTree(scene);
         draco.dispose();
         renderer.dispose();
