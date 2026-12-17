@@ -58,7 +58,9 @@ export const en = {
     title: "Stack",
     categories: [
       { key: "ai", title: "AI & DATA" },
+      { key: "tools", title: "AI TOOLING" },
       { key: "backend", title: "BACKEND" },
+      { key: "cloud", title: "CLOUD" },
       { key: "interface", title: "INTERFACE" },
     ],
   },

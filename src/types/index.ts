@@ -1,4 +1,4 @@
-export type StackCategory = "ai" | "backend" | "interface";
+export type StackCategory = "ai" | "tools" | "backend" | "cloud" | "interface";
 
 export interface Technology {
   name: string;

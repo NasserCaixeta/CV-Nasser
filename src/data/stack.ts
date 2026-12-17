@@ -8,6 +8,11 @@ export const technologies: Technology[] = [
   { name: "SQL", icon: "postgresql", category: "ai" },
   { name: "MongoDB", icon: "mongodb", category: "ai" },
 
+  // AI tooling
+  { name: "Claude Code", icon: "claude", category: "tools" },
+  { name: "Codex", icon: "openai", category: "tools" },
+  { name: "MCP", icon: "mcp", category: "tools" },
+
   // Backend
   { name: "Node.js", icon: "nodejs", category: "backend" },
   { name: "FastAPI", icon: "fastapi", category: "backend" },
@@ -16,6 +21,10 @@ export const technologies: Technology[] = [
   { name: "Docker", icon: "docker", category: "backend" },
   { name: "Git", icon: "git", category: "backend" },
   { name: "VS Code", icon: "vscode", category: "backend" },
+
+  // Cloud
+  { name: "AWS", icon: "aws", category: "cloud" },
+  { name: "Azure", icon: "azure", category: "cloud" },
 
   // Interface
   { name: "React", icon: "react", category: "interface" },

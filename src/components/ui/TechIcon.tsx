@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Plug } from "lucide-react";
 
 const iconUrls: Record<string, string> = {
   react: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -20,14 +21,29 @@ const iconUrls: Record<string, string> = {
   figma: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
   vscode: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   jupyter: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
+  azure: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/azure/azure-original.svg",
+  claude: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg",
+  openai: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg",
+  aws: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazonwebservices.svg",
 };
 
+// simple-icons ship black single-colour glyphs; .mono turns them white on the dark cards
+const monoIcons = new Set(["claude", "openai", "aws"]);
+
 export function TechIcon({ name, icon }: { name: string; icon: string }) {
+  if (icon === "mcp") {
+    return (
+      <span className="tech">
+        <Plug size={20} strokeWidth={1.8} aria-hidden="true" />
+        {name}
+      </span>
+    );
+  }
   const iconUrl = iconUrls[icon] || iconUrls.javascript;
 
   return (
     <span className="tech">
-      <Image src={iconUrl} alt="" width={20} height={20} unoptimized />
+      <Image src={iconUrl} alt="" width={20} height={20} unoptimized className={monoIcons.has(icon) ? "mono" : undefined} />
       {name}
     </span>
   );

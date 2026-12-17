@@ -58,7 +58,9 @@ export const pt = {
     title: "Stack",
     categories: [
       { key: "ai", title: "IA E DADOS" },
+      { key: "tools", title: "FERRAMENTAS DE IA" },
       { key: "backend", title: "BACKEND" },
+      { key: "cloud", title: "CLOUD" },
       { key: "interface", title: "INTERFACE" },
     ],
   },

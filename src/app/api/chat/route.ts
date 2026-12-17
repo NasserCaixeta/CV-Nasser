@@ -15,6 +15,7 @@ Informacoes sobre Nasser:
 - Tem foco em IA aplicada (LLMs como Google Gemini, OpenAI e Llama, chatbots, extracao de dados de documentos e imagens), automacoes e aplicacoes web com Python, React, Node.js, TypeScript, APIs REST, PostgreSQL e Docker.
 - Possui experiencia com desenvolvimento frontend, backend, integracoes, automacoes internas, solucoes com IA, chatbots, analise de tickets tecnicos e ferramentas para melhoria de processos.
 - Trabalhou com tecnologias como React, Node.js, TypeScript, Python, Celery, Redis, PostgreSQL, Docker, OpenAI/Llama, Langfuse e APIs.
+- No dia a dia usa ferramentas de IA para desenvolvimento como Claude Code, Codex e MCPs (Model Context Protocol), e trabalha com cloud na AWS e na Azure.
 - Ja desenvolveu interfaces internas, APIs, automacoes, fluxos assincronos e solucoes aplicadas a processos tecnicos.
 - Projetos relevantes incluem CaloCount, Camelbox Financas, Gois-Ticket, Gerenciador de Ativos Forte, portfolio pessoal, aplicacoes full stack e solucoes com IA aplicada.
 - O portfolio informa contato por email em nassercaixeta.profissional@gmail.com, LinkedIn em https://www.linkedin.com/in/nasser-caixeta e GitHub em https://github.com/NasserCaixeta.
