@@ -45,7 +45,8 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     callbacks.onError(error);
     return { dispose() {} };
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, device.mobile ? 1 : 1.5));
+  // Render at up to 2x so phone screens (DPR 2-3) stay sharp; the loop steps this down on slow GPUs.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
@@ -114,8 +115,28 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
       );
 
     // ------------------------------------------------------------ loop
+    // Adaptive resolution: if a 2s window averages under ~40fps, lower the pixel ratio a step (floor 1x).
+    let perfFrames = 0;
+    let perfTime = -1.5; // skip the first 1.5s (shader compile, asset upload)
+    function adaptResolution(raw: number) {
+      perfTime += raw;
+      if (perfTime <= 0) return;
+      perfFrames++;
+      if (perfTime < 2) return;
+      const slow = perfTime / perfFrames > 1 / 40;
+      const pr = renderer.getPixelRatio();
+      if (slow && pr > 1) {
+        renderer.setPixelRatio(Math.max(1, pr - 0.25));
+        onResize();
+      }
+      perfFrames = 0;
+      perfTime = 0;
+    }
+
     function frame() {
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const raw = clock.getDelta();
+      const dt = Math.min(raw, 0.05);
+      adaptResolution(raw);
       const t = clock.elapsedTime;
       const { z, v, speed } = choreography.update(dt);
       hero?.place(WALK_X, SIDEWALK_Y, z, v, speed, camera, dt);
@@ -134,6 +155,8 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     function start() {
       if (disposed || raf || document.hidden) return;
       clock.getDelta(); // drop the time spent paused
+      perfFrames = 0;
+      perfTime = -0.5;
       raf = requestAnimationFrame(frame);
     }
     function stop() {
