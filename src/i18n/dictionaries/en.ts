@@ -143,7 +143,7 @@ export const en = {
         "Full stack ticketing system for IT teams to track requests, statuses, and ticket resolution. The project includes a web interface, backend, database persistence, and dashboard views to improve visibility into support workflows.",
       technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
       githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
-      featured: true,
+      featured: false,
     },
     {
       slug: "forte-asset-manager",

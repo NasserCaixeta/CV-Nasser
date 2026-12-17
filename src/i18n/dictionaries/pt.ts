@@ -143,7 +143,7 @@ export const pt = {
         "Sistema full stack de chamados para equipes de TI acompanharem solicitações, status e resolução de tickets. O projeto inclui interface web, backend, persistência em banco de dados e dashboard para dar mais visibilidade ao fluxo de atendimento.",
       technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
       githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
-      featured: true,
+      featured: false,
     },
     {
       slug: "forte-asset-manager",
