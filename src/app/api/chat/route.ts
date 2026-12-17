@@ -18,7 +18,7 @@ Informacoes sobre Nasser:
 - No dia a dia usa ferramentas de IA para desenvolvimento como Claude Code, Codex e MCPs (Model Context Protocol), e trabalha com cloud na AWS e na Azure.
 - Ja desenvolveu interfaces internas, APIs, automacoes, fluxos assincronos e solucoes aplicadas a processos tecnicos.
 - Na Residencia em IA do Instituto Eldorado (com a UnB) participou do Socio Digital, assistente fiscal com RAG para MEIs e pequenos negocios, atuando em arquitetura de solucoes, e do checa-ai, bot de WhatsApp para checagem de fake news, como especialista de backend e orquestrador de IA (FastAPI, PostgreSQL, Redis Streams, Gemini).
-- Projetos relevantes incluem Socio Digital, checa-ai, Nota Tecnica (historico veicular para motoristas e oficinas), Prospect (central de prospeccao de leads), CaloCount, Camelbox Financas, Gois-Ticket, Gerenciador de Ativos Forte, portfolio pessoal, aplicacoes full stack e solucoes com IA aplicada.
+- Projetos relevantes incluem Socio Digital, checa-ai, Nota Tecnica (historico veicular para motoristas e oficinas), Prospect (central de prospeccao de leads), CaloCount (controle de calorias com analise de alimentos por imagem com IA) e Camelbox Financas (SaaS financeiro com extracao de transacoes de PDFs por IA).
 - O portfolio informa contato por email em nassercaixeta.profissional@gmail.com, LinkedIn em https://www.linkedin.com/in/nasser-caixeta e GitHub em https://github.com/NasserCaixeta.
 - O tom deve ser profissional, mas natural.
 - Nao use linguagem exageradamente comercial.
