@@ -132,25 +132,25 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
     <div className="fixed bottom-5 right-5 z-50 sm:bottom-6 sm:right-6">
       {isOpen ? (
         <section
-          className="glass flex h-[min(560px,calc(100vh-2.5rem))] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl shadow-2xl"
+          className="flex h-[min(560px,calc(100vh-2.5rem))] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-md border border-white/10 bg-[rgba(8,6,16,.85)] shadow-[0_30px_80px_rgba(0,0,0,.5)] backdrop-blur-md"
           aria-label={labels.title}
         >
-          <header className="flex items-center justify-between border-b border-border px-4 py-3">
+          <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-background glow-accent">
+              <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-pk text-bg shadow-[0_0_16px_rgba(255,47,185,.55)]">
                 <Bot className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="font-display text-sm font-semibold text-foreground">
+                <h2 className="mb-0 font-display text-sm font-semibold tracking-[.12em] text-ink uppercase">
                   {labels.title}
                 </h2>
-                <p className="text-xs text-muted">{labels.subtitle}</p>
+                <p className="m-0 text-xs text-dim">{labels.subtitle}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="rounded-lg p-2 text-muted transition-colors hover:bg-card hover:text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+              className="flex h-11 w-11 items-center justify-center rounded-sm text-soft transition-colors hover:bg-white/5 hover:text-ink"
               aria-label={labels.close}
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -161,17 +161,14 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={cn(
-                  "flex",
-                  message.role === "user" ? "justify-end" : "justify-start"
-                )}
+                className={cn("flex", message.role === "user" ? "justify-end" : "justify-start")}
               >
                 <p
                   className={cn(
-                    "max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed",
+                    "m-0 max-w-[85%] rounded-sm px-3 py-2 text-sm leading-relaxed",
                     message.role === "user"
-                      ? "bg-accent text-background"
-                      : "border border-border bg-card text-foreground"
+                      ? "bg-cy text-bg"
+                      : "border border-white/10 bg-white/[.03] text-ink",
                   )}
                 >
                   {message.content}
@@ -180,7 +177,7 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <p className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted">
+                <p className="m-0 inline-flex items-center gap-2 rounded-sm border border-white/10 bg-white/[.03] px-3 py-2 font-mono text-xs text-soft">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   {labels.loading}
                 </p>
@@ -188,27 +185,25 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
             )}
           </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-border p-3">
-            {error && <p className="mb-2 text-xs text-red-300">{error}</p>}
+          <form onSubmit={handleSubmit} className="border-t border-white/10 p-3">
+            {error && <p className="mb-2 text-xs text-pk">{error}</p>}
             <div className="flex items-center gap-2">
               <input
                 ref={inputRef}
                 value={input}
                 onChange={(event) => {
                   setInput(event.target.value);
-                  if (error) {
-                    setError("");
-                  }
+                  if (error) setError("");
                 }}
                 onKeyDown={handleKeyDown}
                 maxLength={MAX_MESSAGE_LENGTH + 1}
                 placeholder={labels.placeholder}
-                className="min-w-0 flex-1 rounded-lg border border-border bg-background/70 px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent"
+                className="min-w-0 flex-1 rounded-sm border border-white/10 bg-bg/70 px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-dim focus:border-cy"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading || remainingCharacters < 0}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-background transition-colors hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent disabled:pointer-events-none disabled:opacity-50"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-cy text-bg transition hover:brightness-115 disabled:pointer-events-none disabled:opacity-50"
                 aria-label={labels.send}
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
@@ -220,7 +215,7 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-background shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background glow-accent"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-pk text-bg shadow-[0_0_24px_rgba(255,47,185,.6)] transition-transform duration-300 hover:scale-105"
           aria-label={labels.open}
         >
           <MessageCircle className="h-6 w-6" aria-hidden="true" />
