@@ -1,387 +1,122 @@
-# Portfolio - Nasser Caixeta
+# Portfólio — Nasser Caixeta
 
-Portfólio profissional de **Nasser Caixeta**, desenvolvido para apresentar perfil, habilidades técnicas, projetos, experiências e formas de contato.
+Portfólio de **Nasser Caixeta**, engenheiro de IA e desenvolvedor full stack. O site é uma cidade cyberpunk em 3D, renderizada em tempo real com three.js: ao rolar a página, a câmera percorre a avenida acompanhando um personagem animado, enquanto as seções (sobre, projetos, stack e contato) aparecem sobre a cena.
 
-O projeto foi construído com foco em **performance**, **design moderno**, **responsividade**, **SEO**, organização de componentes e facilidade de manutenção.
+**Site:** [nassercaixeta.dev](https://www.nassercaixeta.dev)
 
-## Visão geral
+## Destaques
 
-Este é um site de portfólio pessoal desenvolvido com **Next.js**, **React**, **TypeScript** e **Tailwind CSS**!
+- **Cidade 3D em tempo real** com three.js: iluminação neon, chuva, vapor, veículos voando, letreiro NASSER.AI e pós-processamento (contorno estilo ink, bloom, color grading e FXAA).
+- **Personagem animado** (rig do Mixamo) que alterna entre idle e caminhada conforme a velocidade da rolagem.
+- **Câmera coreografada pela rolagem**, com barra de progresso no topo.
+- **Chat com IA** que responde perguntas sobre o perfil e os projetos, via API da Groq.
+- **Bilíngue** (português e inglês) com rotas `/pt` e `/en`.
+- **Página de detalhes** para cada projeto, gerada estaticamente.
+- **Responsivo**, testado em celulares de 360 a 412 px em pé e deitado.
+- **Resolução adaptativa**: renderiza em até 2x e reduz sozinho em GPUs mais fracas para manter a fluidez.
+- **Fallback estático**: sem WebGL, ou se a cena falhar, o site mostra uma imagem da cidade e todo o conteúdo continua acessível. Também respeita `prefers-reduced-motion`.
 
-A aplicação utiliza o **App Router** do Next.js e uma arquitetura baseada em componentes reutilizáveis, dados centralizados e tipagem forte.
+## Tecnologias
 
-O conteúdo principal do site é alimentado por arquivos TypeScript dentro de `src/data`, facilitando a atualização de informações pessoais, stack técnica, navegação e projetos sem necessidade de alterar diretamente os componentes de interface.
+| Área | Ferramentas |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript |
+| 3D | three.js (GLTFLoader + Draco, AnimationMixer, EffectComposer) |
+| Estilo | Tailwind CSS 4 e CSS global com tokens do tema cyberpunk |
+| IA | Groq (chat do portfólio) |
+| Ícones | Lucide React, Devicon e Simple Icons |
+| Qualidade | ESLint, TypeScript strict |
+| Deploy | Vercel |
 
-## Tecnologias utilizadas
+Os modelos 3D foram preparados no Blender (redução de polígonos, bake de texturas e compressão Draco), e o personagem foi riggado no Mixamo.
 
-### Frontend
-
-- **Next.js 16**
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **Framer Motion**
-- **Lucide React**
-
-### Qualidade e desenvolvimento
-
-- **ESLint**
-- **TypeScript strict mode**
-- **Path aliases com `@/`**
-- **PostCSS**
-- **Componentização com React**
-
-### Deploy
-
-- **Vercel**
-
-## Funcionalidades
-
-- Página inicial com apresentação profissional
-- Seção sobre o desenvolvedor
-- Listagem de tecnologias por categoria
-- Listagem de projetos
-- Página dinâmica de detalhes para cada projeto
-- Seção de contato
-- Links para GitHub e LinkedIn
-- Botão de voltar ao topo
-- Tela de carregamento inicial
-- Interface responsiva
-- Animações com Framer Motion
-- Ícones com Lucide React e Devicons
-- Estrutura preparada para deploy na Vercel
-
-## Arquitetura do projeto
-
-A aplicação segue uma organização modular dentro da pasta `src`, separando responsabilidades entre páginas, componentes, dados, hooks, utilitários e tipos.
-
-```bash
-portfolio/
-├── public/
-│   ├── files/
-│   │   └── curriculo.pdf
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── window.svg
-│
-├── src/
-│   ├── app/
-│   │   ├── projects/
-│   │   │   └── [slug]/
-│   │   │       └── page.tsx
-│   │   ├── favicon.ico
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Footer.tsx
-│   │   │   ├── Header.tsx
-│   │   │   └── ScrollToTop.tsx
-│   │   │
-│   │   ├── sections/
-│   │   │   ├── AboutSection.tsx
-│   │   │   ├── ContactSection.tsx
-│   │   │   ├── HeroSection.tsx
-│   │   │   ├── ProjectsSection.tsx
-│   │   │   └── StackSection.tsx
-│   │   │
-│   │   ├── shared/
-│   │   │   ├── LoadingScreen.tsx
-│   │   │   ├── Logo.tsx
-│   │   │   └── SocialLinks.tsx
-│   │   │
-│   │   └── ui/
-│   │       ├── AnimatedElement.tsx
-│   │       ├── Badge.tsx
-│   │       ├── Button.tsx
-│   │       ├── Card.tsx
-│   │       ├── ProjectCard.tsx
-│   │       ├── SectionTitle.tsx
-│   │       └── TechIcon.tsx
-│   │
-│   ├── data/
-│   │   ├── navigation.ts
-│   │   ├── personal.ts
-│   │   ├── projects.ts
-│   │   └── stack.ts
-│   │
-│   ├── hooks/
-│   │   ├── useInView.ts
-│   │   └── useScrollPosition.ts
-│   │
-│   ├── lib/
-│   │   └── utils.ts
-│   │
-│   └── types/
-│       └── index.ts
-│
-├── eslint.config.mjs
-├── next.config.ts
-├── package.json
-├── package-lock.json
-├── postcss.config.mjs
-├── tsconfig.json
-└── README.md
-```
-
-## Principais diretórios
-
-### `src/app`
-
-Contém as rotas da aplicação usando o **App Router** do Next.js.
-
-- `page.tsx`: página inicial do portfólio
-- `layout.tsx`: layout global da aplicação
-- `projects/[slug]/page.tsx`: rota dinâmica para detalhes dos projetos
-- `globals.css`: estilos globais
-
-### `src/components`
-
-Contém todos os componentes React organizados por responsabilidade.
-
-- `layout`: componentes estruturais, como cabeçalho, rodapé e botão de voltar ao topo
-- `sections`: seções principais da landing page
-- `shared`: componentes compartilhados entre diferentes partes da aplicação
-- `ui`: componentes reutilizáveis de interface
-
-### `src/data`
-
-Contém os dados estáticos utilizados pelo site.
-
-- `personal.ts`: informações pessoais, bio, links e destaques
-- `projects.ts`: lista de projetos exibidos no portfólio
-- `stack.ts`: tecnologias separadas por categoria
-- `navigation.ts`: links de navegação
-
-### `src/hooks`
-
-Hooks personalizados utilizados para comportamento visual e interação.
-
-- `useInView.ts`: controle de elementos visíveis na tela
-- `useScrollPosition.ts`: controle da posição de rolagem
-
-### `src/types`
-
-Centraliza as interfaces TypeScript usadas no projeto.
-
-- `Project`
-- `Technology`
-- `NavLink`
-- `PersonalInfo`
-
-### `src/lib`
-
-Contém funções utilitárias compartilhadas.
-
-## Rotas da aplicação
-
-### Página inicial
+## Estrutura
 
 ```text
-/
+public/
+├── city/
+│   ├── city.glb           # cena da cidade
+│   ├── character.glb      # personagem com animações idle e walk
+│   ├── draco/             # decoder Draco
+│   └── fallback.webp      # imagem usada sem WebGL
+├── files/curriculo.pdf
+└── images/
+
+src/
+├── app/
+│   ├── [locale]/
+│   │   ├── layout.tsx             # layout por idioma, fontes e metadados
+│   │   ├── page.tsx               # página inicial
+│   │   └── projects/[slug]/page.tsx
+│   ├── api/chat/route.ts          # endpoint do chat (Groq)
+│   └── globals.css
+├── components/
+│   ├── city/                      # cena 3D
+│   │   ├── scene.ts               # renderer, loop, resize e qualidade adaptativa
+│   │   ├── city.ts                # carrega e prepara a cidade
+│   │   ├── hero.ts                # personagem e animações
+│   │   ├── choreography.ts        # trajetória da câmera pela rolagem
+│   │   ├── postprocessing.ts      # ink, bloom, grade e FXAA
+│   │   ├── environment.ts, effects.ts, sign.ts, constants.ts
+│   │   └── CityBackground*.tsx    # montagem no React, progresso e fallback
+│   ├── layout/                    # Header, ScrollProgress, ScrollHint
+│   ├── sections/                  # Hero, About, Projects, Stack, Contact
+│   ├── shared/                    # PortfolioChat, LanguageSwitcher
+│   └── ui/TechIcon.tsx
+├── data/stack.ts                  # tecnologias por categoria
+├── i18n/
+│   ├── config.ts                  # idiomas suportados
+│   └── dictionaries/{pt,en}.ts    # textos e projetos
+├── lib/
+└── types/
 ```
 
-Renderiza as principais seções do portfólio:
+## Como editar o conteúdo
 
-- Hero
-- Sobre
-- Stack
-- Projetos
-- Contato
+- **Textos e projetos:** `src/i18n/dictionaries/pt.ts` e `en.ts`. Cada projeto tem `slug`, `title`, `description`, `longDescription`, `technologies`, `githubUrl` e `liveUrl` opcionais e `featured`. A página `/[locale]/projects/[slug]` é gerada a partir dessa lista.
+- **Stack:** `src/data/stack.ts`. As categorias são `ai`, `tools`, `backend`, `cloud` e `interface`, e os títulos de cada uma ficam nos dicionários. Os ícones estão em `src/components/ui/TechIcon.tsx`.
+- **Contexto do chat:** o texto que descreve o perfil para a IA fica em `src/app/api/chat/route.ts`.
 
-### Página de projeto
+## Rodando localmente
 
-```text
-/projects/[slug]
-```
-
-Rota dinâmica baseada no `slug` de cada projeto cadastrado em `src/data/projects.ts`.
-
-Exemplo:
-
-```text
-/projects/cv-nasser
-```
-
-## Conteúdo dinâmico
-
-Os projetos são definidos em:
-
-```bash
-src/data/projects.ts
-```
-
-Cada projeto segue a interface `Project`, definida em `src/types/index.ts`.
-
-As tecnologias são definidas em:
-
-```bash
-src/data/stack.ts
-```
-
-Cada tecnologia possui uma categoria: `frontend`, `backend` ou `tools`.
-
-As informações pessoais são definidas em:
-
-```bash
-src/data/personal.ts
-```
-
-## Instalação
-
-Clone o repositório:
+Requisitos: **Node.js 20+** e npm.
 
 ```bash
 git clone https://github.com/NasserCaixeta/CV-Nasser.git
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd CV-Nasser/portfolio
-```
-
-Instale as dependências:
-
-```bash
+cd CV-Nasser
 npm install
-```
-
-## Como rodar localmente
-
-Inicie o servidor de desenvolvimento:
-
-```bash
+cp .env.example .env.local   # preencha GROQ_API_KEY para usar o chat
 npm run dev
 ```
 
-Acesse no navegador:
+Acesse [http://localhost:3000](http://localhost:3000). A raiz redireciona para `/pt`.
 
-```text
-http://localhost:3000
-```
+### Variáveis de ambiente
 
-## Scripts disponíveis
+| Variável | Uso |
+| --- | --- |
+| `GROQ_API_KEY` | Chave da API da Groq, usada pelo chat em `/api/chat`. Sem ela, o restante do site funciona normalmente. |
 
-```bash
-npm run dev
-```
+### Scripts
 
-Inicia o servidor de desenvolvimento.
-
-```bash
-npm run build
-```
-
-Gera a build de produção.
-
-```bash
-npm run start
-```
-
-Executa a aplicação em modo produção após o build.
-
-```bash
-npm run lint
-```
-
-Executa o ESLint no projeto.
-
-## Build de produção
-
-Para gerar a build:
-
-```bash
-npm run build
-```
-
-Para rodar a versão de produção localmente:
-
-```bash
-npm run start
-```
-
-## Requisitos
-
-Recomendado:
-
-- **Node.js 20+**
-- **npm**
-
-Verifique sua versão do Node com:
-
-```bash
-node -v
-```
-
-## Configurações importantes
-
-### `next.config.ts`
-
-Configura o Next.js, incluindo permissões para imagens remotas utilizadas no projeto.
-
-Atualmente, o projeto permite imagens vindas de:
-
-```text
-cdn.jsdelivr.net
-```
-
-### `tsconfig.json`
-
-O projeto utiliza:
-
-- `strict: true`
-- alias `@/*` apontando para `src/*`
-- suporte ao App Router do Next.js
-- configuração moderna para TypeScript com React
-
-### `eslint.config.mjs`
-
-Configuração do ESLint com presets do Next.js:
-
-- Core Web Vitals
-- TypeScript
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run start` | Executa a build de produção |
+| `npm run lint` | ESLint |
 
 ## Deploy
 
-O projeto está preparado para deploy na **Vercel**.
+O deploy é feito na **Vercel**, a partir da raiz do repositório, com os comandos padrão do Next.js. Configure `GROQ_API_KEY` nas variáveis de ambiente do projeto na Vercel. Cada pull request gera um deploy de preview.
 
-Fluxo recomendado:
+## Projetos no portfólio
 
-1. Subir o repositório para o GitHub
-2. Importar o projeto na Vercel
-3. Definir a pasta raiz como:
+Sócio Digital · checa-ai · CaloCount · Camelbox Finanças · Góis-Ticket · Gerenciador de Ativos Forte · Sistema de Recuperação de Falhas · OrgScraper · TutorConnect · Análise de Vagas de Pesquisa · Portfólio Pessoal · Site Padaria Costão · FakePinterest
 
-```text
-portfolio
-```
+## Créditos dos assets 3D
 
-4. Usar os comandos padrão:
-
-```bash
-npm install
-npm run build
-```
-
-A Vercel detecta automaticamente o Next.js.
-
-## Projetos exibidos
-
-O portfólio apresenta projetos como:
-
-- Portfolio Pessoal
-- Góis-Ticket
-- OrgScraper
-- Forte Asset Manager
-- Análise de Vagas de Pesquisa
-- Crash Recovery System
-- TutorConnect
-- Padaria Costão Website
-- FakePinterest
+Modelos (CC BY 4.0, Sketchfab): "Classic Muscle car" por Lexyc16 · "Derby car. Free" por FelikinRuslan · "Wyvern concept car - FREE" por NETRUNNER_pl · "Zhiguli Soviet Cars" por spacelynxcanfly · "Cyberpunk skyscraper" por Artemis26 · "G1 Cyberpunk Building" por alexinsouratselou · "Asian Shop Pack Free Gameready" e "Asian Shop 1" por abhayexe · "Japanese neon sign set" por ydvisual. Texturas CC0: ambientCG e Poly Haven. Animações: Mixamo.
 
 ## Autor
 
@@ -393,4 +128,4 @@ O portfólio apresenta projetos como:
 
 ## Licença
 
-Este projeto é de uso pessoal e profissional como portfólio de Nasser Caixeta.
+Projeto de uso pessoal e profissional como portfólio de Nasser Caixeta. Os assets 3D de terceiros seguem as licenças indicadas nos créditos.
