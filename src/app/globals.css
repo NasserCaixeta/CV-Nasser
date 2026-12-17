@@ -64,6 +64,7 @@
   .card { background: rgba(8, 6, 16, .62); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .09); border-radius: 6px; padding: clamp(22px, 4vw, 44px); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
   .k { margin: 0 0 14px; font: 600 14px var(--font-display); letter-spacing: .16em; color: var(--color-pk); }
   .k.cy { color: var(--color-cy); }
+  .portrait { display: block; width: 112px; height: 112px; object-fit: cover; margin-bottom: 20px; border-radius: 4px; border: 1px solid rgba(43, 228, 255, .45); box-shadow: 0 0 18px rgba(43, 228, 255, .3); }
   .lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; margin-bottom: 28px; }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .btns.center { justify-content: center; }
