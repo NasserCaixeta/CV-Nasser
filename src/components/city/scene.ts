@@ -48,142 +48,154 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
-  const scene = new THREE.Scene();
-  const fog = new THREE.Color(0x1a1438);
-  scene.fog = new THREE.FogExp2(fog, 0.0042);
-  scene.background = fog.clone();
-  const camera = new THREE.PerspectiveCamera(device.mobile ? 62 : 52, 1, 0.1, 900);
-  camera.position.set(-11, 1.7, 36);
-
-  addSky(scene);
-  const lights = addLights(scene, device);
-  const street = createWetStreet(scene, device);
-  const rain = createRain(scene, device);
-  const fliers = createFliers(scene, device);
-  let steam: ReturnType<typeof createSteam> | null = null;
-  let city: CityHandle | null = null;
-  let hero: HeroHandle | null = null;
-
-  const post = createPost({
-    renderer,
-    scene,
-    camera,
-    device,
-    hidden: () => [street.reflector, ...rain.objects, ...(steam?.objects ?? []), ...fliers.objects],
-    hasHero: () => hero !== null,
-  });
-  const choreography = createChoreography(camera, device);
-
-  let disposed = false;
-  let raf = 0;
-  const clock = new THREE.Clock();
-
-  // ------------------------------------------------------------ loading
-  const manager = new THREE.LoadingManager();
-  const draco = new DRACOLoader(manager).setDecoderPath(CITY_ASSETS.draco);
-  const loader = new GLTFLoader(manager).setDRACOLoader(draco);
-  const downloaded: Record<string, [number, number]> = {};
-  const load = (url: string) =>
-    new Promise<GLTF>((resolve, reject) =>
-      loader.load(
-        url,
-        resolve,
-        (e) => {
-          downloaded[url] = [e.loaded, e.total || e.loaded];
-          let a = 0;
-          let b = 0;
-          for (const [loaded, total] of Object.values(downloaded)) {
-            a += loaded;
-            b += total;
-          }
-          if (!disposed) callbacks.onProgress(b ? a / b : 0, a);
-        },
-        reject,
-      ),
-    );
-
-  // ------------------------------------------------------------ loop
-  function frame() {
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.elapsedTime;
-    const { z, v, speed } = choreography.update(dt);
-    hero?.place(WALK_X, SIDEWALK_Y, z, v, speed, camera, dt);
-    lights.updateLamps(camera.position.z);
-    city?.update(dt);
-    if (!device.reduced) {
-      rain.update(dt, camera);
-      steam?.update(dt);
-      fliers.update(dt, t);
-    }
-    hero?.update(dt);
-    post.render(t);
-    raf = requestAnimationFrame(frame);
+  try {
+    return build(renderer);
+  } catch (error) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    callbacks.onError(error);
+    return { dispose() {} };
   }
 
-  function start() {
-    if (disposed || raf || document.hidden) return;
-    clock.getDelta(); // drop the time spent paused
-    raf = requestAnimationFrame(frame);
-  }
-  function stop() {
-    cancelAnimationFrame(raf);
-    raf = 0;
-  }
+  function build(renderer: THREE.WebGLRenderer): CityScene {
+    const scene = new THREE.Scene();
+    const fog = new THREE.Color(0x1a1438);
+    scene.fog = new THREE.FogExp2(fog, 0.0042);
+    scene.background = fog.clone();
+    const camera = new THREE.PerspectiveCamera(device.mobile ? 62 : 52, 1, 0.1, 900);
+    camera.position.set(-11, 1.7, 36);
 
-  // ------------------------------------------------------------ events
-  const onScroll = () => choreography.setTarget(getScrollFraction());
-  const onResize = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    renderer.setSize(w, h, false);
-    post.resize(w, h);
-    street.resize(w, h);
-    camera.aspect = w / h;
-    camera.fov = w / h < 0.8 ? 68 : 52;
-    camera.updateProjectionMatrix();
-  };
-  const onVisibility = () => {
-    if (document.hidden) stop();
-    else if (city) start();
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onResize);
-  document.addEventListener("visibilitychange", onVisibility);
-  onResize();
-  onScroll();
+    addSky(scene);
+    const lights = addLights(scene, device);
+    const street = createWetStreet(scene, device);
+    const rain = createRain(scene, device);
+    const fliers = createFliers(scene, device);
+    let steam: ReturnType<typeof createSteam> | null = null;
+    let city: CityHandle | null = null;
+    let hero: HeroHandle | null = null;
 
-  const characterLoad = load(CITY_ASSETS.character).catch((error) => {
-    console.warn("[city] character unavailable, rendering the city without it", error);
-    return null;
-  });
-  Promise.all([load(CITY_ASSETS.city), characterLoad])
-    .then(([cityGltf, heroGltf]) => {
-      if (disposed) return;
-      city = buildCity(cityGltf, { scene, renderer, street, device });
-      hero = heroGltf ? buildHero(heroGltf, scene) : null;
-      steam = createSteam(scene, city.steamPoints);
-      callbacks.onReady();
-      start();
-    })
-    .catch((error) => {
-      if (!disposed) callbacks.onError(error);
+    const post = createPost({
+      renderer,
+      scene,
+      camera,
+      device,
+      hidden: () => [street.reflector, ...rain.objects, ...(steam?.objects ?? []), ...fliers.objects],
+      hasHero: () => hero !== null,
     });
+    const choreography = createChoreography(camera, device);
 
-  return {
-    dispose() {
-      if (disposed) return;
-      disposed = true;
-      stop();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      document.removeEventListener("visibilitychange", onVisibility);
-      hero?.dispose();
-      city?.dispose();
-      post.dispose();
-      street.dispose();
-      disposeTree(scene);
-      draco.dispose();
-      renderer.dispose();
-    },
-  };
+    let disposed = false;
+    let raf = 0;
+    const clock = new THREE.Clock();
+
+    // ------------------------------------------------------------ loading
+    const manager = new THREE.LoadingManager();
+    const draco = new DRACOLoader(manager).setDecoderPath(CITY_ASSETS.draco);
+    const loader = new GLTFLoader(manager).setDRACOLoader(draco);
+    const downloaded: Record<string, [number, number]> = {};
+    const load = (url: string) =>
+      new Promise<GLTF>((resolve, reject) =>
+        loader.load(
+          url,
+          resolve,
+          (e) => {
+            downloaded[url] = [e.loaded, e.total || e.loaded];
+            let a = 0;
+            let b = 0;
+            for (const [loaded, total] of Object.values(downloaded)) {
+              a += loaded;
+              b += total;
+            }
+            if (!disposed) callbacks.onProgress(b ? a / b : 0, a);
+          },
+          reject,
+        ),
+      );
+
+    // ------------------------------------------------------------ loop
+    function frame() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      const { z, v, speed } = choreography.update(dt);
+      hero?.place(WALK_X, SIDEWALK_Y, z, v, speed, camera, dt);
+      lights.updateLamps(camera.position.z);
+      city?.update(dt);
+      if (!device.reduced) {
+        rain.update(dt, camera);
+        steam?.update(dt);
+        fliers.update(dt, t);
+      }
+      hero?.update(dt);
+      post.render(t);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (disposed || raf || document.hidden) return;
+      clock.getDelta(); // drop the time spent paused
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    // ------------------------------------------------------------ events
+    const onScroll = () => choreography.setTarget(getScrollFraction());
+    const onResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      post.resize(w, h);
+      street.resize(w, h);
+      camera.aspect = w / h;
+      camera.fov = w / h < 0.8 ? 68 : 52;
+      camera.updateProjectionMatrix();
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else if (city) start();
+    };
+    onResize();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const characterLoad = load(CITY_ASSETS.character).catch((error) => {
+      console.warn("[city] character unavailable, rendering the city without it", error);
+      return null;
+    });
+    Promise.all([load(CITY_ASSETS.city), characterLoad])
+      .then(([cityGltf, heroGltf]) => {
+        if (disposed) return;
+        city = buildCity(cityGltf, { scene, renderer, street, device });
+        hero = heroGltf ? buildHero(heroGltf, scene) : null;
+        steam = createSteam(scene, city.steamPoints);
+        callbacks.onReady();
+        start();
+      })
+      .catch((error) => {
+        if (!disposed) callbacks.onError(error);
+      });
+
+    return {
+      dispose() {
+        if (disposed) return;
+        disposed = true;
+        stop();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onResize);
+        document.removeEventListener("visibilitychange", onVisibility);
+        hero?.dispose();
+        city?.dispose();
+        post.dispose();
+        street.dispose();
+        disposeTree(scene);
+        draco.dispose();
+        renderer.dispose();
+        renderer.forceContextLoss();
+      },
+    };
+  }
 }
