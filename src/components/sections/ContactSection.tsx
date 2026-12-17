@@ -1,43 +1,31 @@
-"use client";
-
-import { AnimatedElement } from "@/components/ui/AnimatedElement";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { SocialLinks } from "@/components/shared/SocialLinks";
 import { Dictionary } from "@/i18n/getDictionary";
-import { Mail } from "lucide-react";
 
-interface ContactSectionProps {
-  dictionary: Dictionary;
-}
-
-export function ContactSection({ dictionary }: ContactSectionProps) {
-  const { contact, personal } = dictionary;
+export function ContactSection({ dictionary }: { dictionary: Dictionary }) {
+  const { contact, personal, footer } = dictionary;
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-card/30">
-      <div className="container mx-auto px-6">
-        <AnimatedElement>
-          <SectionTitle
-            title={contact.title}
-            subtitle={contact.subtitle}
-          />
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <div className="text-center">
-            <a
-              href={`mailto:${personal.email}`}
-              className="inline-flex items-center gap-3 text-xl md:text-2xl font-medium text-accent hover:underline mb-8"
-            >
-              <Mail size={28} />
-              {personal.email}
+    <section id="contact" className="panel">
+      <div className="wrap c">
+        <div className="card contact-card">
+          <p className="k">{contact.kicker}</p>
+          <h2 className="contact-title">{contact.title}</h2>
+          <p className="contact-sub">{contact.subtitle}</p>
+          <a className="mail" href={`mailto:${personal.email}`}>
+            {personal.email}
+          </a>
+          <div className="btns center">
+            <a className="btn" href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+              LINKEDIN ↗
             </a>
-
-            <p className="text-muted mb-6">{contact.connect}</p>
-
-            <SocialLinks personal={personal} className="justify-center" iconSize={28} />
+            <a className="btn o" href={personal.github} target="_blank" rel="noopener noreferrer">
+              GITHUB ↗
+            </a>
           </div>
-        </AnimatedElement>
+          <p className="foot">
+            © {new Date().getFullYear()} {personal.name} · {footer.builtWith}
+          </p>
+          <p className="foot credits">{footer.credits}</p>
+        </div>
       </div>
     </section>
   );

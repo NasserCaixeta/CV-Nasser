@@ -1,11 +1,4 @@
-import { cn } from "@/lib/utils";
 import Image from "next/image";
-
-interface TechIconProps {
-  name: string;
-  icon: string;
-  className?: string;
-}
 
 const iconUrls: Record<string, string> = {
   react: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -29,25 +22,13 @@ const iconUrls: Record<string, string> = {
   jupyter: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
 };
 
-export function TechIcon({ name, icon, className }: TechIconProps) {
+export function TechIcon({ name, icon }: { name: string; icon: string }) {
   const iconUrl = iconUrls[icon] || iconUrls.javascript;
 
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center gap-2 p-4 rounded-lg glass transition-all duration-300 hover:border-accent/50 hover:glow-accent",
-        className
-      )}
-    >
-      <Image
-        src={iconUrl}
-        alt={name}
-        width={48}
-        height={48}
-        className="w-12 h-12"
-        unoptimized
-      />
-      <span className="text-sm text-muted">{name}</span>
-    </div>
+    <span className="tech">
+      <Image src={iconUrl} alt="" width={20} height={20} unoptimized />
+      {name}
+    </span>
   );
 }

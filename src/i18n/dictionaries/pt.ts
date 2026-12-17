@@ -1,13 +1,13 @@
 export const pt = {
   metadata: {
-    title: "Nasser Caixeta | Software Engineer",
+    title: "Nasser Caixeta | Engenheiro de IA",
     description:
-      "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
+      "Engenheiro de IA e desenvolvedor full stack: LLMs aplicados, automação, extração de dados e aplicações web com Python, React, Node.js e TypeScript.",
     keywords: [
+      "Engenheiro de IA",
       "Desenvolvedor Full Stack",
-      "Software Engineer",
       "Inteligência Artificial",
-      "Engenharia de Dados",
+      "LLMs",
       "Python",
       "Node.js",
       "React",
@@ -17,90 +17,75 @@ export const pt = {
     siteName: "Nasser Caixeta Portfolio",
   },
   navigation: [
-    { label: "Sobre", href: "#about" },
-    { label: "Stack", href: "#stack" },
-    { label: "Projetos", href: "#projects" },
-    { label: "Contato", href: "#contact" },
+    { label: "SOBRE", href: "#about" },
+    { label: "PROJETOS", href: "#projects" },
+    { label: "STACK", href: "#stack" },
+    { label: "CONTATO", href: "#contact" },
   ],
   personal: {
     name: "Nasser Caixeta",
-    title: "Software Engineer",
+    title: "Engenheiro de IA",
     subtitle:
-      "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
-    secondarySubtitle:
-      "Crio aplicações web, sistemas internos, dashboards, automações e integrações com IA aplicada.",
+      "Construo soluções com IA aplicada, de modelos e automações a APIs e interfaces web, com Python, React, Node.js e TypeScript.",
     bio: [
-      "Sou Desenvolvedor Full Stack e estudante de Ciência da Computação, com foco em React, Python, Node.js, TypeScript, PostgreSQL, Next.js e APIs REST.",
-      "Tenho experiência no desenvolvimento de aplicações web, sistemas internos, dashboards, automações e integrações voltadas para reduzir tarefas manuais e organizar processos. Meus projetos incluem sistemas de tickets, gestão de ativos de TI, controle de calorias, APIs financeiras e soluções com IA aplicada.",
-      "Minha base em TI, dados e automação me ajuda a construir soluções práticas, conectando frontend, backend, banco de dados e integrações para resolver problemas reais.",
+      "Sou engenheiro de IA e desenvolvedor full stack, estudante de Ciência da Computação, com forte atuação em Python para APIs, automações e soluções com IA.",
+      "Desenvolvo chatbots, análise de tickets técnicos, extração de dados de documentos e imagens com LLMs como o Google Gemini, além de fluxos assíncronos com Celery e Redis. Meus projetos incluem controle de calorias com análise de alimentos por imagem, uma API financeira que extrai transações de extratos em PDF, sistemas de chamados e gestão de ativos de TI.",
+      "Minha base em TI, dados e automação me ajuda a conectar modelos, backend, banco de dados e frontend para resolver problemas reais, do dado bruto ao produto no ar.",
     ],
     email: "nassercaixeta.profissional@gmail.com",
     location: "Brasília, Distrito Federal, Brasil",
     linkedin: "https://www.linkedin.com/in/nasser-caixeta",
     github: "https://github.com/NasserCaixeta",
-    highlights: [
-      "React e Node.js",
-      "APIs REST",
-      "PostgreSQL e dados",
-      "Automação e IA aplicada",
-    ],
+    highlights: ["LLMs aplicados", "Automação", "Extração de dados", "APIs e full stack"],
   },
   hero: {
-    greeting: "Olá, eu sou",
-    projectsButton: "Ver Projetos",
-    contactButton: "Fale Comigo",
-    sideLinks: [
-      { label: "Sobre", href: "#about" },
-      { label: "Stack", href: "#stack" },
-      { label: "Projetos", href: "#projects" },
-    ],
+    tagline: "ENGENHEIRO DE IA · FULL STACK · BRASÍLIA",
+    enterCta: "ENTRAR NA CIDADE ↓",
   },
   about: {
-    title: "Sobre mim",
-  },
-  stack: {
-    title: "Minha Stack",
-    subtitle:
-      "Tecnologias que uso para construir APIs, interfaces web, automações e soluções com dados.",
-    categories: [
-      { key: "frontend", title: "Frontend" },
-      { key: "backend", title: "Backend" },
-      { key: "tools", title: "Ferramentas" },
-    ],
+    kicker: "01 — OPERADOR",
+    title: "Do dado bruto ao produto no ar.",
   },
   projectsSection: {
-    title: "Projetos",
-    featuredTitle: "Projetos em destaque",
-    otherTitle: "Outros projetos",
-    githubCta: "Explorar mais no GitHub",
+    kicker: "02 — DISTRITOS",
+    title: "Projetos em operação",
+    intro: "Cada projeto é um distrito da cidade. Abra para ver os detalhes, o código e a demo.",
+    featured: "DESTAQUE",
+    githubCta: "EXPLORAR MAIS NO GITHUB ↗",
+  },
+  stack: {
+    kicker: "03 — IMPLANTES",
+    title: "Stack",
+    categories: [
+      { key: "ai", title: "IA E DADOS" },
+      { key: "backend", title: "BACKEND" },
+      { key: "interface", title: "INTERFACE" },
+    ],
   },
   contact: {
-    title: "Vamos trabalhar juntos?",
+    kicker: "04 — NÚCLEO",
+    title: "Vamos construir algo inteligente?",
     subtitle:
-      "Estou aberto a oportunidades como Desenvolvedor Full Stack, principalmente em projetos com React, Node.js, TypeScript, APIs, dashboards, automação e IA aplicada.",
-    connect: "Conecte-se comigo",
+      "Aberto a vagas e projetos de engenharia de IA e desenvolvimento full stack: LLMs aplicados, automação, extração de dados, APIs e aplicações web.",
   },
   header: {
-    connect: "Conecte-se",
-    menuAriaLabel: "Alternar menu",
+    available: "Disponível",
+    navAriaLabel: "Seções",
+  },
+  city: {
+    loading: "CARREGANDO CIDADE",
+    hint: "ROLE PARA ANDAR ↓",
   },
   footer: {
-    separator: ",",
-  },
-  scrollToTop: {
-    ariaLabel: "Voltar ao topo",
-  },
-  projectCard: {
-    featured: "Destaque",
-    githubAriaLabel: "Ver no GitHub",
-    demoAriaLabel: "Ver demo",
-    details: "Ver detalhes →",
+    builtWith: "cidade modelada no Blender, renderizada em tempo real com three.js",
+    credits:
+      'Modelos 3D (CC BY 4.0, Sketchfab): "Classic Muscle car" por Lexyc16 · "Derby car. Free" por FelikinRuslan · "Wyvern concept car - FREE" por NETRUNNER_pl · "Zhiguli Soviet Cars" por spacelynxcanfly · "Cyberpunk skyscraper" por Artemis26 · "G1 Cyberpunk Building" por alexinsouratselou · "Asian Shop Pack Free Gameready" e "Asian Shop 1" por abhayexe · "Japanese neon sign set" por ydvisual. Texturas CC0: ambientCG e Poly Haven. Animações: Mixamo.',
   },
   projectPage: {
     notFound: "Projeto não encontrado",
     backToProjects: "Voltar para projetos",
-    githubButton: "Ver no GitHub",
-    demoButton: "Ver Demo",
+    githubButton: "VER NO GITHUB ↗",
+    demoButton: "VER DEMO ↗",
   },
   projects: [
     {
