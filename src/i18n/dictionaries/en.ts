@@ -91,6 +91,28 @@ export const en = {
   },
   projects: [
     {
+      slug: "socio-digital",
+      title: "Sócio Digital",
+      description:
+        "AI tax assistant for Brazilian micro and small businesses: RAG over tax law with cited sources, tasks and MEI/Simples simulations.",
+      longDescription:
+        "Tax copilot for Brazilian micro and small businesses, built by Group 08 in Challenge 2 of the AI Residency (Instituto Eldorado / UnB). The assistant answers questions in each company's context using RAG over tax legislation, opens the exact passage of the law it cites, turns guidance into tasks and simulates MEI and Simples Nacional scenarios. I worked on solution architecture: system topology, keeping deterministic calculation apart from the LLM, security/LGPD, service contracts and architecture decisions.",
+      technologies: ["Python", "FastAPI", "RAG", "Ollama", "Gemini", "DeepSeek", "Docker", "TypeScript"],
+      githubUrl: "https://github.com/SocioDigital-Official/SocioDigital",
+      liveUrl: "https://sociodigital-official.github.io/SocioDigital/",
+      featured: true,
+    },
+    {
+      slug: "checa-ai",
+      title: "checa-ai",
+      description:
+        "WhatsApp bot that fact-checks fake news: forward a message and get an evidence-based verdict with sources.",
+      longDescription:
+        "WhatsApp bot against misinformation, built by Group 09 in Challenge 1 of the AI Residency (Instituto Eldorado / UnB). Users forward links and messages and get a granular verdict (supported, contradicted or inconclusive) with the sources used. I was the backend specialist and AI orchestrator: a FastAPI API in hexagonal architecture, the Evolution API webhook, PostgreSQL persistence with an outbox, Redis Streams queues and workers that orchestrate Gemini and the vector-search fact-checking service.",
+      technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "Gemini", "Qdrant", "Docker", "WhatsApp"],
+      featured: true,
+    },
+    {
       slug: "calocount-backend",
       title: "CaloCount",
       description:

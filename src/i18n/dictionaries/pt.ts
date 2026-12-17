@@ -91,6 +91,28 @@ export const pt = {
   },
   projects: [
     {
+      slug: "socio-digital",
+      title: "Sócio Digital",
+      description:
+        "Assistente fiscal com IA para MEIs e pequenos negócios: RAG sobre a legislação tributária com citação da norma, tarefas e simulação de MEI/Simples.",
+      longDescription:
+        "Copiloto fiscal para MEIs e pequenos negócios brasileiros, criado no Grupo 08 do Challenge 2 da Residência em IA (Instituto Eldorado / UnB). O assistente responde dúvidas no contexto de cada empresa com RAG sobre a legislação tributária, abre o trecho da norma citado na resposta, transforma orientações em tarefas e simula cenários de MEI e Simples Nacional. Atuei na arquitetura de soluções: topologia do sistema, separação entre cálculo determinístico e LLM, segurança/LGPD, contratos de serviço e decisões arquiteturais.",
+      technologies: ["Python", "FastAPI", "RAG", "Ollama", "Gemini", "DeepSeek", "Docker", "TypeScript"],
+      githubUrl: "https://github.com/SocioDigital-Official/SocioDigital",
+      liveUrl: "https://sociodigital-official.github.io/SocioDigital/",
+      featured: true,
+    },
+    {
+      slug: "checa-ai",
+      title: "checa-ai",
+      description:
+        "Bot de WhatsApp que verifica fake news: o usuário encaminha a notícia e recebe uma avaliação com evidências e fontes.",
+      longDescription:
+        "Bot de WhatsApp para checagem de desinformação, criado no Grupo 09 do Challenge 1 da Residência em IA (Instituto Eldorado / UnB). O usuário encaminha links e mensagens e recebe uma avaliação granular (sustentada, contradita ou inconclusiva) com as fontes usadas. Fui o especialista de backend e orquestrador de IA: API FastAPI em arquitetura hexagonal, webhook da Evolution API, persistência em PostgreSQL com outbox, filas com Redis Streams e workers que orquestram o Gemini e o serviço de fact-checking com busca vetorial.",
+      technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "Gemini", "Qdrant", "Docker", "WhatsApp"],
+      featured: true,
+    },
+    {
       slug: "calocount-backend",
       title: "CaloCount",
       description:
