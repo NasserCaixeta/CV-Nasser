@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const MAX_MESSAGE_LENGTH = 500;
-const GROQ_MODEL = "llama-3.1-8b-instant";
+const GROQ_MODEL = "qwen/qwen3.8-27b";
 
 type ChatLocale = "pt" | "en";
 
