@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140b2a"/>
+      <stop offset="1" stop-color="#07060d"/>
+    </linearGradient>
+    <linearGradient id="diag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2be4ff"/>
+      <stop offset="1" stop-color="#ff2fb9"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2fb9" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff2fb9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="chip"><path d="M12 2H52L62 12V52L52 62H12L2 52V12Z"/></clipPath>
+    <clipPath id="top"><rect x="0" y="0" width="64" height="33"/></clipPath>
+    <clipPath id="bot"><rect x="0" y="35" width="64" height="30"/></clipPath>
+  </defs>
+
+  <!-- chip body with chamfered corners -->
+  <path d="M12 2H52L62 12V52L52 62H12L2 52V12Z" fill="url(#bg)"/>
+
+  <!-- horizon glow + perspective avenue lines -->
+  <g clip-path="url(#chip)">
+  <rect x="3" y="40" width="58" height="20" fill="url(#sun)"/>
+  <g stroke="#ff2fb9" stroke-opacity=".35" stroke-width=".8">
+    <path d="M32 40L14 61M32 40L50 61M32 40L4 54M32 40L60 54"/>
+    <path d="M6 46H58M4 52H60"/>
+  </g>
+  </g>
+
+  <!-- HUD frame -->
+  <path d="M12 2H52L62 12V52L52 62H12L2 52V12Z" fill="none" stroke="#2be4ff" stroke-width="2.2" stroke-opacity=".9"/>
+  <path d="M46 7H53L57 11" fill="none" stroke="#ff2fb9" stroke-width="2"/>
+
+  <!-- neon N, sliced by a glitch band -->
+  <g filter="url(#glow)">
+    <g clip-path="url(#top)">
+    <rect x="15" y="14" width="7.5" height="36" rx="1.2" fill="#2be4ff"/>
+    <path d="M15.5 14H23L48.5 50H41Z" fill="url(#diag)"/>
+    <rect x="41.5" y="14" width="7.5" height="36" rx="1.2" fill="#ff2fb9"/>
+  </g>
+    <g clip-path="url(#bot)" transform="translate(2 0)">
+    <rect x="15" y="14" width="7.5" height="36" rx="1.2" fill="#2be4ff"/>
+    <path d="M15.5 14H23L48.5 50H41Z" fill="url(#diag)"/>
+    <rect x="41.5" y="14" width="7.5" height="36" rx="1.2" fill="#ff2fb9"/>
+  </g>
+  </g>
+  <rect x="9" y="33.6" width="12" height="1.3" fill="#57ffa0" opacity=".9"/>
+</svg>
