@@ -9,6 +9,7 @@ import { buildCity, type CityHandle } from "./city";
 import { buildHero, type HeroHandle } from "./hero";
 import { createFliers, createRain, createSteam } from "./effects";
 import { createPost } from "./postprocessing";
+import { addTowerSign } from "./sign";
 
 export interface CitySceneCallbacks {
   /** fraction 0..1 of all bytes, and bytes loaded so far */
@@ -169,6 +170,7 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
       .then(([cityGltf, heroGltf]) => {
         if (disposed) return;
         city = buildCity(cityGltf, { scene, renderer, toon, device });
+        addTowerSign(scene, device);
         hero = heroGltf ? buildHero(heroGltf, scene) : null;
         steam = createSteam(scene, city.steamPoints);
         callbacks.onReady();
