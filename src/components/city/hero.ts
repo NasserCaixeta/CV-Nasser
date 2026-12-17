@@ -10,6 +10,30 @@ export interface HeroHandle {
 
 export function buildHero(gltf: GLTF, scene: THREE.Scene): HeroHandle {
   const model = gltf.scene;
+  const mixer = new THREE.AnimationMixer(model);
+  const clips = gltf.animations;
+  const find = (k: string) => clips.find((c) => c.name.toLowerCase().includes(k));
+  const idleClip = find("idle") ?? clips[0];
+  const walkClip = find("walk") ?? find("run") ?? clips[1] ?? clips[0];
+  let idle: THREE.AnimationAction | undefined;
+  let walk: THREE.AnimationAction | undefined;
+  if (idleClip) {
+    idle = mixer.clipAction(idleClip);
+    idle.play();
+  }
+  if (walkClip && walkClip !== idleClip) {
+    walk = mixer.clipAction(walkClip);
+    walk.play();
+    walk.weight = 0;
+  }
+
+  // Measure in the animated pose, not the bind pose: a rig whose bind pose is centred on the origin
+  // would otherwise be lifted off the ground once the clip puts its feet down.
+  mixer.update(0);
+  model.updateMatrixWorld(true);
+  model.traverse((o) => {
+    if (o instanceof THREE.SkinnedMesh) o.skeleton.update();
+  });
   const box = new THREE.Box3().setFromObject(model);
   const height = box.max.y - box.min.y || 1;
   const s = 1.78 / height;
@@ -30,23 +54,6 @@ export function buildHero(gltf: GLTF, scene: THREE.Scene): HeroHandle {
     }
   });
   scene.add(group);
-
-  const mixer = new THREE.AnimationMixer(model);
-  const clips = gltf.animations;
-  const find = (k: string) => clips.find((c) => c.name.toLowerCase().includes(k));
-  const idleClip = find("idle") ?? clips[0];
-  const walkClip = find("walk") ?? find("run") ?? clips[1] ?? clips[0];
-  let idle: THREE.AnimationAction | undefined;
-  let walk: THREE.AnimationAction | undefined;
-  if (idleClip) {
-    idle = mixer.clipAction(idleClip);
-    idle.play();
-  }
-  if (walkClip && walkClip !== idleClip) {
-    walk = mixer.clipAction(walkClip);
-    walk.play();
-    walk.weight = 0;
-  }
 
   // rim light so the figure separates from the background (added after the layer pass on purpose)
   const rim = new THREE.SpotLight(0x7fdcff, 18, 8, 0.6, 0.6, 1.5);
