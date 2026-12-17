@@ -198,7 +198,7 @@ export function PortfolioChat({ locale }: PortfolioChatProps) {
                 onKeyDown={handleKeyDown}
                 maxLength={MAX_MESSAGE_LENGTH + 1}
                 placeholder={labels.placeholder}
-                className="min-w-0 flex-1 rounded-sm border border-white/10 bg-bg/70 px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-dim focus:border-cy"
+                className="min-w-0 flex-1 rounded-sm border border-white/10 bg-bg/70 px-3 py-2 text-sm text-ink min-h-11 transition-colors placeholder:text-dim focus:border-cy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ye"
               />
               <button
                 type="submit"
