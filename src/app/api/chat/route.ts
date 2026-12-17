@@ -1,21 +1,29 @@
 import { NextResponse } from "next/server";
-import { getDictionary, getFeaturedProjects } from "@/i18n/getDictionary";
 
 const MAX_MESSAGE_LENGTH = 500;
-const GROQ_MODEL = "llama-3.1-8b-instant";
-const PROVIDER_TIMEOUT_MS = 12_000;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 10;
-const RATE_LIMIT_MAX_ENTRIES = 1_000;
+const GROQ_MODEL = "qwen/qwen3.8-27b";
 
 type ChatLocale = "pt" | "en";
 
-type RateLimitEntry = {
-  count: number;
-  resetAt: number;
-};
+const portfolioContext = `
+Voce e um assistente do portfolio de Nasser Camello Caixeta. Responda de forma curta, natural, profissional e direta.
+Responda apenas perguntas sobre Nasser, sua carreira, experiencias, projetos, tecnologias, formacao e formas de contato.
+Nao invente informacoes. Se nao souber a resposta, diga educadamente que o visitante pode entrar em contato com Nasser pelo LinkedIn, GitHub ou email.
 
-const rateLimitByIp = new Map<string, RateLimitEntry>();
+Informacoes sobre Nasser:
+- Nasser Camello Caixeta e engenheiro de IA e desenvolvedor full stack, estudante de Ciencia da Computacao, baseado em Brasilia.
+- Tem foco em IA aplicada (LLMs como Google Gemini, OpenAI e Llama, chatbots, extracao de dados de documentos e imagens), automacoes e aplicacoes web com Python, React, Node.js, TypeScript, APIs REST, PostgreSQL e Docker.
+- Possui experiencia com desenvolvimento frontend, backend, integracoes, automacoes internas, solucoes com IA, chatbots, analise de tickets tecnicos e ferramentas para melhoria de processos.
+- Trabalhou com tecnologias como React, Node.js, TypeScript, Python, Celery, Redis, PostgreSQL, Docker, OpenAI/Llama, Langfuse e APIs.
+- No dia a dia usa ferramentas de IA para desenvolvimento como Claude Code, Codex e MCPs (Model Context Protocol), e trabalha com cloud na AWS e na Azure.
+- Ja desenvolveu interfaces internas, APIs, automacoes, fluxos assincronos e solucoes aplicadas a processos tecnicos.
+- Na Residencia em IA do Instituto Eldorado (com a UnB) participou do Socio Digital, assistente fiscal com RAG para MEIs e pequenos negocios, atuando em arquitetura de solucoes, e do checa-ai, bot de WhatsApp para checagem de fake news, como especialista de backend e orquestrador de IA (FastAPI, PostgreSQL, Redis Streams, Gemini).
+- Projetos relevantes incluem Socio Digital, checa-ai, Nota Tecnica (historico veicular para motoristas e oficinas), Prospect (central de prospeccao de leads), CaloCount, Camelbox Financas, Gois-Ticket, Gerenciador de Ativos Forte, portfolio pessoal, aplicacoes full stack e solucoes com IA aplicada.
+- O portfolio informa contato por email em nassercaixeta.profissional@gmail.com, LinkedIn em https://www.linkedin.com/in/nasser-caixeta e GitHub em https://github.com/NasserCaixeta.
+- O tom deve ser profissional, mas natural.
+- Nao use linguagem exageradamente comercial.
+- Nao diga que e uma IA criada por IA. Apenas se apresente como assistente do portfolio.
+`;
 
 interface ChatRequestBody {
   message?: unknown;
@@ -36,46 +44,13 @@ function getLocale(value: unknown): ChatLocale {
   return value === "en" ? "en" : "pt";
 }
 
-export function getSystemInstruction(locale: ChatLocale) {
-  const dictionary = getDictionary(locale);
-  const { personal } = dictionary;
-  const featuredProjects = getFeaturedProjects(locale)
-    .map((project) => {
-      const links = [project.githubUrl, project.liveUrl].filter(Boolean).join(" | ");
-      return [
-        `- ${project.title}: ${project.description}`,
-        `  Technologies: ${project.technologies.join(", ")}.`,
-        links ? `  Links: ${links}.` : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
-    })
-    .join("\n");
-
-  const scopeInstruction =
-    locale === "en"
-      ? `You are Nasser Caixeta's portfolio assistant. Answer only questions about Nasser, his career, experience, projects, technologies, education, and contact details. Keep answers short, natural, professional, and direct. Never invent information. When the context does not contain an answer, invite the visitor to contact Nasser through LinkedIn, GitHub, or email. Do not describe yourself as an AI; introduce yourself only as the portfolio assistant.`
-      : `Você é o assistente do portfólio de Nasser Caixeta. Responda apenas perguntas sobre Nasser, sua carreira, experiência, projetos, tecnologias, formação e formas de contato. Mantenha as respostas curtas, naturais, profissionais e diretas. Nunca invente informações. Quando o contexto não trouxer uma resposta, convide o visitante a falar com Nasser pelo LinkedIn, GitHub ou email. Não se descreva como uma IA; apresente-se apenas como assistente do portfólio.`;
-
+function getSystemInstruction(locale: ChatLocale) {
   const languageInstruction =
     locale === "en"
       ? "Always answer in English. If the visitor writes in another language, still answer in English because the current portfolio page is in English."
-      : "Sempre responda em português do Brasil. Se o visitante escrever em outro idioma, ainda responda em português porque a página atual do portfólio está em português.";
+      : "Sempre responda em portugues do Brasil. Se o visitante escrever em outro idioma, ainda responda em portugues porque a pagina atual do portfolio esta em portugues.";
 
-  return `${scopeInstruction}
-
-Current portfolio information:
-- Name: ${personal.name}.
-- Positioning: ${personal.title}. ${personal.subtitle}
-- Work: ${personal.secondarySubtitle}
-- Bio: ${personal.bio.join(" ")}
-- Highlights: ${personal.highlights.join(", ")}.
-- Contact: ${personal.email} | ${personal.linkedin} | ${personal.github}.
-
-Current featured projects:
-${featuredProjects}
-
-${languageInstruction}`;
+  return `${portfolioContext}\n${languageInstruction}`;
 }
 
 function getMessages(locale: ChatLocale) {
@@ -83,11 +58,11 @@ function getMessages(locale: ChatLocale) {
     notConfigured:
       locale === "en"
         ? "The chat is not configured yet."
-        : "O chat ainda não está configurado.",
+        : "O chat ainda nao esta configurado.",
     invalidJson:
       locale === "en"
         ? "I could not read your message."
-        : "Não foi possível ler sua mensagem.",
+        : "Nao foi possivel ler sua mensagem.",
     empty:
       locale === "en"
         ? "Type a message before sending."
@@ -95,75 +70,24 @@ function getMessages(locale: ChatLocale) {
     tooLong:
       locale === "en"
         ? "Your message is too long. Send a shorter question."
-        : "Sua mensagem está muito longa. Envie uma pergunta mais curta.",
+        : "Sua mensagem esta muito longa. Envie uma pergunta mais curta.",
     rateLimit:
       locale === "en"
         ? "The assistant reached a temporary usage limit. Try again soon."
-        : "O assistente atingiu o limite temporário de uso. Tente novamente em instantes.",
+        : "O assistente atingiu o limite temporario de uso. Tente novamente em instantes.",
     unavailable:
       locale === "en"
         ? "I could not reply right now. Please try again soon."
-        : "Não consegui responder agora. Tente novamente em instantes.",
-    timeout:
-      locale === "en"
-        ? "The assistant took too long to reply. Please try again."
-        : "O assistente demorou para responder. Tente novamente.",
+        : "Nao consegui responder agora. Tente novamente em instantes.",
     emptyReply:
       locale === "en"
         ? "I could not generate a reply right now."
-        : "Não consegui gerar uma resposta agora.",
+        : "Nao consegui gerar uma resposta agora.",
     generic:
       locale === "en"
         ? "An error occurred while contacting the assistant."
         : "Ocorreu um erro ao falar com o assistente.",
   };
-}
-
-function getClientIp(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    return forwardedFor.split(",")[0].trim() || "unknown";
-  }
-
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-function isRateLimited(ip: string, now = Date.now()) {
-  const current = rateLimitByIp.get(ip);
-
-  if (current && current.resetAt > now) {
-    if (current.count >= RATE_LIMIT_MAX_REQUESTS) {
-      return true;
-    }
-
-    current.count += 1;
-    return false;
-  }
-
-  if (current) {
-    rateLimitByIp.delete(ip);
-  }
-
-  if (rateLimitByIp.size >= RATE_LIMIT_MAX_ENTRIES) {
-    for (const [storedIp, entry] of rateLimitByIp) {
-      if (entry.resetAt <= now) {
-        rateLimitByIp.delete(storedIp);
-      }
-    }
-  }
-
-  if (rateLimitByIp.size >= RATE_LIMIT_MAX_ENTRIES) {
-    const oldestIp = rateLimitByIp.keys().next().value;
-    if (typeof oldestIp === "string") {
-      rateLimitByIp.delete(oldestIp);
-    }
-  }
-
-  rateLimitByIp.set(ip, {
-    count: 1,
-    resetAt: now + RATE_LIMIT_WINDOW_MS,
-  });
-  return false;
 }
 
 function extractGroqText(data: unknown) {
@@ -184,17 +108,23 @@ function extractGroqText(data: unknown) {
 }
 
 export async function POST(request: Request) {
+  const apiKey = process.env.GROQ_API_KEY;
+
   let body: ChatRequestBody;
 
   try {
     body = (await request.json()) as ChatRequestBody;
   } catch {
-    return createError("Não foi possível ler sua mensagem.", 400);
+    return createError("Nao foi possivel ler sua mensagem.", 400);
   }
 
   const locale = getLocale(body.locale);
   const messages = getMessages(locale);
   const message = typeof body.message === "string" ? body.message.trim() : "";
+
+  if (!apiKey) {
+    return createError(messages.notConfigured, 500);
+  }
 
   if (!message) {
     return createError(messages.empty, 400);
@@ -203,23 +133,6 @@ export async function POST(request: Request) {
   if (message.length > MAX_MESSAGE_LENGTH) {
     return createError(messages.tooLong, 400);
   }
-
-  const apiKey = process.env.GROQ_API_KEY;
-
-  if (!apiKey) {
-    return createError(messages.notConfigured, 500);
-  }
-
-  if (isRateLimited(getClientIp(request))) {
-    return createError(messages.rateLimit, 429);
-  }
-
-  const controller = new AbortController();
-  let didTimeout = false;
-  const timeout = setTimeout(() => {
-    didTimeout = true;
-    controller.abort();
-  }, PROVIDER_TIMEOUT_MS);
 
   try {
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -243,10 +156,18 @@ export async function POST(request: Request) {
         temperature: 0.4,
         max_tokens: 220,
       }),
-      signal: controller.signal,
     });
 
     if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      console.error("Groq chat error", {
+        status: response.status,
+        message:
+          typeof errorData?.error?.message === "string"
+            ? errorData.error.message
+            : "Unknown Groq API error",
+      });
+
       if (response.status === 429) {
         return createError(messages.rateLimit, 429);
       }
@@ -254,13 +175,7 @@ export async function POST(request: Request) {
       return createError(messages.unavailable, 502);
     }
 
-    let data: unknown;
-    try {
-      data = await response.json();
-    } catch {
-      return createError(messages.unavailable, 502);
-    }
-
+    const data = await response.json();
     const text = extractGroqText(data);
 
     if (!text) {
@@ -269,11 +184,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ reply: text });
   } catch {
-    return createError(
-      didTimeout ? messages.timeout : messages.unavailable,
-      didTimeout ? 504 : 502,
-    );
-  } finally {
-    clearTimeout(timeout);
+    return createError(messages.generic, 500);
   }
 }

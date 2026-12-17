@@ -1,11 +1,5 @@
-import { cn } from "@/lib/utils";
 import Image from "next/image";
-
-interface TechIconProps {
-  name: string;
-  icon: string;
-  className?: string;
-}
+import { Plug } from "lucide-react";
 
 const iconUrls: Record<string, string> = {
   react: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -27,34 +21,30 @@ const iconUrls: Record<string, string> = {
   figma: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
   vscode: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   jupyter: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
+  azure: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/azure/azure-original.svg",
+  claude: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg",
+  openai: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg",
+  aws: "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazonwebservices.svg",
 };
 
-export function TechIcon({ name, icon, className }: TechIconProps) {
+// simple-icons ship black single-colour glyphs; .mono turns them white on the dark cards
+const monoIcons = new Set(["claude", "openai", "aws"]);
+
+export function TechIcon({ name, icon }: { name: string; icon: string }) {
+  if (icon === "mcp") {
+    return (
+      <span className="tech">
+        <Plug size={20} strokeWidth={1.8} aria-hidden="true" />
+        {name}
+      </span>
+    );
+  }
   const iconUrl = iconUrls[icon] || iconUrls.javascript;
 
   return (
-    <div
-      className={cn(
-        "pixel-tech-card group flex min-h-28 flex-col items-center justify-center gap-3 rounded-[2px] border-2 border-border bg-background p-3 shadow-[4px_4px_0_#d9e5f3]",
-        "transition-[transform,box-shadow,border-color,background-color] duration-150 [transition-timing-function:steps(2,end)]",
-        "hover:-translate-y-1 hover:border-accent hover:bg-[#f4f9ff] hover:shadow-[4px_8px_0_#c8daee]",
-        "motion-reduce:transform-none motion-reduce:transition-none",
-        className
-      )}
-    >
-      <span className="pixel-tech-icon flex size-14 shrink-0 items-center justify-center border border-border bg-card">
-        <Image
-          src={iconUrl}
-          alt=""
-          width={48}
-          height={48}
-          className="size-10 object-contain transition-[filter] duration-150 [transition-timing-function:steps(2,end)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_5px_rgba(23,104,209,0.55)] motion-reduce:transition-none"
-          unoptimized
-        />
-      </span>
-      <span className="pixel-tech-label text-center font-display text-[10px] leading-4 font-semibold text-muted sm:text-xs">
-        {name}
-      </span>
-    </div>
+    <span className="tech">
+      <Image src={iconUrl} alt="" width={20} height={20} unoptimized className={monoIcons.has(icon) ? "mono" : undefined} />
+      {name}
+    </span>
   );
 }

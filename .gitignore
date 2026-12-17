@@ -12,13 +12,6 @@
 
 # testing
 /coverage
-/playwright-report/
-/test-results/
-/design-assets/pixel/hero-revision/audit/*.png
-/design-assets/pixel/motion/audit/*.png
-
-# superpowers local artifacts
-/.superpowers/brainstorm/
 
 # next.js
 /.next/
@@ -27,28 +20,11 @@
 # production
 /build
 
-# local caches
-/.cache/
-/.turbo/
-.eslintcache
-
 # misc
 .DS_Store
-Thumbs.db
-Desktop.ini
-._*
 *.pem
 
-# editors
-/.idea/
-/.vscode/
-*.swp
-*~
-
-# debug and runtime
-*.log
-*.pid
-*.pid.lock
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

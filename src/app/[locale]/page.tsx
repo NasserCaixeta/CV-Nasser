@@ -1,14 +1,12 @@
 import { notFound } from "next/navigation";
+import { CityBackgroundClient } from "@/components/city/CityBackgroundClient";
 import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollToTop } from "@/components/layout/ScrollToTop";
-import { LoadingScreen } from "@/components/shared/LoadingScreen";
+import { ScrollHint } from "@/components/layout/ScrollHint";
 import { PortfolioChat } from "@/components/shared/PortfolioChat";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { SocialStrip } from "@/components/sections/SocialStrip";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { StackSection } from "@/components/sections/StackSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { StackSection } from "@/components/sections/StackSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale } from "@/i18n/config";
@@ -18,38 +16,23 @@ interface HomePageProps {
 }
 
 export default async function Home({ params }: HomePageProps) {
-  const { locale: localeParam } = await params;
-
-  if (!isLocale(localeParam)) {
-    notFound();
-  }
-
-  const dictionary = getDictionary(localeParam);
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dictionary = getDictionary(locale);
 
   return (
     <>
-      <LoadingScreen
-        ariaLabel={dictionary.loading.ariaLabel}
-        label={dictionary.loading.label}
-      />
-      <a
-        href="#main-content"
-        className="focus-pixel fixed left-4 top-4 z-[100] -translate-y-24 border-2 border-foreground bg-card px-4 py-3 font-display text-xs font-bold uppercase text-foreground shadow-[4px_4px_0_#b9cbe3] transition-transform focus:translate-y-0 focus:outline-none"
-      >
-        {dictionary.accessibility.skipToContent}
-      </a>
-      <Header dictionary={dictionary} locale={localeParam} />
-      <main id="main-content" tabIndex={-1} className="scroll-mt-24 outline-none">
+      <CityBackgroundClient loadingLabel={dictionary.city.loading} />
+      <Header dictionary={dictionary} locale={locale} showProgress />
+      <main className="page-main">
         <HeroSection dictionary={dictionary} />
-        <SocialStrip dictionary={dictionary} />
         <AboutSection dictionary={dictionary} />
-        <ProjectsSection dictionary={dictionary} locale={localeParam} />
+        <ProjectsSection dictionary={dictionary} locale={locale} />
         <StackSection dictionary={dictionary} />
         <ContactSection dictionary={dictionary} />
       </main>
-      <Footer dictionary={dictionary} />
-      <ScrollToTop ariaLabel={dictionary.scrollToTop.ariaLabel} />
-      <PortfolioChat locale={localeParam} />
+      <ScrollHint label={dictionary.city.hint} />
+      <PortfolioChat locale={locale} />
     </>
   );
 }

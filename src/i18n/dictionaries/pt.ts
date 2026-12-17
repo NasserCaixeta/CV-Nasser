@@ -1,13 +1,13 @@
 export const pt = {
   metadata: {
-    title: "Nasser Caixeta | Software Developer",
+    title: "Nasser Caixeta | Engenheiro de IA",
     description:
-      "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
+      "Engenheiro de IA e desenvolvedor full stack: LLMs aplicados, automação, extração de dados e aplicações web com Python, React, Node.js e TypeScript.",
     keywords: [
+      "Engenheiro de IA",
       "Desenvolvedor Full Stack",
-      "Software Developer",
       "Inteligência Artificial",
-      "Engenharia de Dados",
+      "LLMs",
       "Python",
       "Node.js",
       "React",
@@ -17,127 +17,101 @@ export const pt = {
     siteName: "Nasser Caixeta Portfolio",
   },
   navigation: [
-    { label: "Sobre", href: "#about" },
-    { label: "Projetos", href: "#projects" },
-    { label: "Stack", href: "#stack" },
-    { label: "Contato", href: "#contact" },
+    { label: "SOBRE", href: "#about" },
+    { label: "PROJETOS", href: "#projects" },
+    { label: "STACK", href: "#stack" },
+    { label: "CONTATO", href: "#contact" },
   ],
   personal: {
     name: "Nasser Caixeta",
-    title: "Software Developer",
+    title: "Engenheiro de IA",
     subtitle:
-      "Desenvolvedor Full Stack focado em React, Python, Node.js, TypeScript, PostgreSQL e APIs REST.",
-    secondarySubtitle:
-      "Crio aplicações web, sistemas internos, dashboards, automações e integrações com IA aplicada.",
+      "Construo soluções com IA aplicada, de modelos e automações a APIs e interfaces web, com Python, React, Node.js e TypeScript.",
     bio: [
-      "Sou Desenvolvedor Full Stack e estudante de Ciência da Computação, com forte atuação em Python para APIs, automações e soluções com IA, além de React, TypeScript, Node.js, PostgreSQL e Next.js.",
-      "Tenho experiência no desenvolvimento de produtos web, sistemas internos e dashboards que reduzem tarefas manuais e organizam processos. Meus projetos incluem plataformas de prospecção, histórico veicular, controle de calorias, gestão financeira e soluções com IA aplicada.",
-      "Minha base em TI, dados e automação me ajuda a construir soluções práticas, conectando frontend, backend, banco de dados e integrações para resolver problemas reais.",
+      "Sou engenheiro de IA e desenvolvedor full stack, estudante de Ciência da Computação, com forte atuação em Python para APIs, automações e soluções com IA.",
+      "Desenvolvo chatbots, análise de tickets técnicos, extração de dados de documentos e imagens com LLMs como o Google Gemini, além de fluxos assíncronos com Celery e Redis. Meus projetos incluem controle de calorias com análise de alimentos por imagem, uma API financeira que extrai transações de extratos em PDF, sistemas de chamados e gestão de ativos de TI.",
+      "Minha base em TI, dados e automação me ajuda a conectar modelos, backend, banco de dados e frontend para resolver problemas reais, do dado bruto ao produto no ar.",
     ],
     email: "nassercaixeta.profissional@gmail.com",
     location: "Brasília, Distrito Federal, Brasil",
     linkedin: "https://www.linkedin.com/in/nasser-caixeta",
     github: "https://github.com/NasserCaixeta",
-    highlights: [
-      "React e Node.js",
-      "Python e FastAPI",
-      "APIs REST",
-      "PostgreSQL e dados",
-      "Automação e IA aplicada",
-    ],
+    highlights: ["LLMs aplicados", "Automação", "Extração de dados", "APIs e full stack"],
   },
   hero: {
-    greeting: "Olá, eu sou",
-    eyebrow: "Full Stack Developer",
-    projectsButton: "Ver projetos",
-    contactButton: "Entrar em contato",
-    scrollHint: "Scroll para explorar",
-    sceneAriaLabel: "Cena pixel-art de desenvolvimento",
-    sideLinks: [
-      { label: "Sobre", href: "#about" },
-      { label: "Habilidades", href: "#stack" },
-      { label: "Projetos", href: "#projects" },
-    ],
-  },
-  social: {
-    github: {
-      title: "Conheça meu GitHub",
-      description: "Projetos, código e experimentos",
-    },
-    linkedin: {
-      title: "Conecte-se no LinkedIn",
-      description: "Experiência e trajetória profissional",
-    },
+    tagline: "ENGENHEIRO DE IA · FULL STACK · BRASÍLIA",
+    enterCta: "ENTRAR NA CIDADE ↓",
   },
   about: {
-    title: "Sobre mim",
-    headline: "Engenharia com visão do produto inteiro.",
-  },
-  stack: {
-    title: "Minha Stack",
-    subtitle:
-      "Tecnologias que uso para construir APIs, interfaces web, automações e soluções com dados.",
-    categories: [
-      { key: "frontend", title: "Frontend" },
-      { key: "backend", title: "Backend" },
-      { key: "tools", title: "Ferramentas" },
-    ],
+    kicker: "01 — OPERADOR",
+    title: "Do dado bruto ao produto no ar.",
   },
   projectsSection: {
-    title: "Projetos",
-    headline:
-      "Soluções completas construídas para transformar desafios reais em produtos digitais.",
-    featuredTitle: "Projetos em destaque",
-    otherTitle: "Outros projetos",
-    githubCta: "Explorar mais no GitHub",
+    kicker: "02 — DISTRITOS",
+    title: "Projetos em operação",
+    intro: "Cada projeto é um distrito da cidade. Abra para ver os detalhes, o código e a demo.",
+    featured: "DESTAQUE",
+    githubCta: "EXPLORAR MAIS NO GITHUB ↗",
   },
-  accessibility: {
-    skipToContent: "Pular para o conteúdo",
-  },
-  loading: {
-    ariaLabel: "Carregando portfólio",
-    label: "Carregando",
-  },
-  notFoundPage: {
-    title: "Página não encontrada",
-    description: "Esta área do portfólio não existe ou foi movida.",
-    backHome: "Voltar ao início",
-  },
-  errorPage: {
-    title: "Algo saiu do caminho",
-    description: "Não foi possível carregar esta área agora.",
-    retry: "Tentar novamente",
-    backHome: "Voltar ao início",
+  stack: {
+    kicker: "03 — IMPLANTES",
+    title: "Stack",
+    categories: [
+      { key: "ai", title: "IA E DADOS" },
+      { key: "tools", title: "FERRAMENTAS DE IA" },
+      { key: "backend", title: "BACKEND" },
+      { key: "cloud", title: "CLOUD" },
+      { key: "interface", title: "INTERFACE" },
+    ],
   },
   contact: {
-    title: "Vamos trabalhar juntos?",
+    kicker: "04 — NÚCLEO",
+    title: "Vamos construir algo inteligente?",
     subtitle:
-      "Estou aberto a oportunidades para criar produtos com React, Python, FastAPI, Node.js, TypeScript, dashboards, automação e IA aplicada.",
-    connect: "Conecte-se comigo",
+      "Aberto a vagas e projetos de engenharia de IA e desenvolvimento full stack: LLMs aplicados, automação, extração de dados, APIs e aplicações web.",
   },
   header: {
-    connect: "Conecte-se",
-    menuAriaLabel: "Alternar menu",
+    available: "Disponível",
+    navAriaLabel: "Seções",
+  },
+  city: {
+    loading: "CARREGANDO CIDADE",
+    hint: "ROLE PARA ANDAR ↓",
   },
   footer: {
-    separator: ",",
-  },
-  scrollToTop: {
-    ariaLabel: "Voltar ao topo",
-  },
-  projectCard: {
-    featured: "Destaque",
-    githubAriaLabel: "Ver no GitHub",
-    demoAriaLabel: "Ver demo",
-    details: "Ver detalhes →",
+    builtWith: "cidade modelada no Blender, renderizada em tempo real com three.js",
+    credits:
+      'Modelos 3D (CC BY 4.0, Sketchfab): "Classic Muscle car" por Lexyc16 · "Derby car. Free" por FelikinRuslan · "Wyvern concept car - FREE" por NETRUNNER_pl · "Zhiguli Soviet Cars" por spacelynxcanfly · "Cyberpunk skyscraper" por Artemis26 · "G1 Cyberpunk Building" por alexinsouratselou · "Asian Shop Pack Free Gameready" e "Asian Shop 1" por abhayexe · "Japanese neon sign set" por ydvisual. Texturas CC0: ambientCG e Poly Haven. Animações: Mixamo.',
   },
   projectPage: {
     notFound: "Projeto não encontrado",
     backToProjects: "Voltar para projetos",
-    githubButton: "Ver no GitHub",
-    demoButton: "Ver Demo",
+    githubButton: "VER NO GITHUB ↗",
+    demoButton: "VER DEMO ↗",
   },
   projects: [
+    {
+      slug: "socio-digital",
+      title: "Sócio Digital",
+      description:
+        "Assistente fiscal com IA para MEIs e pequenos negócios: RAG sobre a legislação tributária com citação da norma, tarefas e simulação de MEI/Simples.",
+      longDescription:
+        "Copiloto fiscal para MEIs e pequenos negócios brasileiros, criado no Grupo 08 do Challenge 2 da Residência em IA (Instituto Eldorado / UnB). O assistente responde dúvidas no contexto de cada empresa com RAG sobre a legislação tributária, abre o trecho da norma citado na resposta, transforma orientações em tarefas e simula cenários de MEI e Simples Nacional. Atuei na arquitetura de soluções: topologia do sistema, separação entre cálculo determinístico e LLM, segurança/LGPD, contratos de serviço e decisões arquiteturais.",
+      technologies: ["Python", "FastAPI", "RAG", "Ollama", "Gemini", "DeepSeek", "Docker", "TypeScript"],
+      githubUrl: "https://github.com/SocioDigital-Official/SocioDigital",
+      liveUrl: "https://sociodigital-official.github.io/SocioDigital/",
+      featured: true,
+    },
+    {
+      slug: "checa-ai",
+      title: "checa-ai",
+      description:
+        "Bot de WhatsApp que verifica fake news: o usuário encaminha a notícia e recebe uma avaliação com evidências e fontes.",
+      longDescription:
+        "Bot de WhatsApp para checagem de desinformação, criado no Grupo 09 do Challenge 1 da Residência em IA (Instituto Eldorado / UnB). O usuário encaminha links e mensagens e recebe uma avaliação granular (sustentada, contradita ou inconclusiva) com as fontes usadas. Fui o especialista de backend e orquestrador de IA: API FastAPI em arquitetura hexagonal, webhook da Evolution API, persistência em PostgreSQL com outbox, filas com Redis Streams e workers que orquestram o Gemini e o serviço de fact-checking com busca vetorial.",
+      technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "Gemini", "Qdrant", "Docker", "WhatsApp"],
+      featured: true,
+    },
     {
       slug: "nota-tecnica",
       title: "Nota Técnica",
@@ -148,34 +122,6 @@ export const pt = {
       technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pytest"],
       githubUrl: "https://github.com/NasserCaixeta/nota-tecnica-backend",
       liveUrl: "https://nota-tecnica-frontend.vercel.app",
-      image: "/images/projects/nota-tecnica.webp",
-      imageAlt: "Página inicial da plataforma Nota Técnica",
-      featured: true,
-    },
-    {
-      slug: "calocount-backend",
-      title: "CaloCount",
-      description:
-        "Assistente alimentar que registra refeições, acompanha calorias e reconhece alimentos por imagem com inteligência artificial.",
-      longDescription:
-        "O CaloCount simplifica o acompanhamento alimentar ao reunir refeições, metas e consumo diário em uma experiência clara. A análise de imagens com IA ajuda a identificar alimentos e transforma registros cotidianos em informações úteis para decisões mais conscientes. A aplicação combina uma interface em React com autenticação, PostgreSQL e uma API em Python com FastAPI.",
-      technologies: ["React", "TypeScript", "Python", "PostgreSQL", "FastAPI", "Google Gemini"],
-      githubUrl: "https://github.com/NasserCaixeta/Calocount-Backend",
-      image: "/images/projects/calocount.webp",
-      imageAlt: "Dashboard da aplicação CaloCount",
-      featured: true,
-    },
-    {
-      slug: "camelbox-financas",
-      title: "Camelbox Finanças",
-      description:
-        "Plataforma financeira que transforma extratos e faturas em organização automática de gastos, categorias e indicadores visuais.",
-      longDescription:
-        "A Camelbox Finanças reduz o trabalho de organizar gastos manualmente: o usuário envia extratos ou faturas em PDF, a plataforma extrai e categoriza transações com IA e apresenta os resultados em dashboards. A solução oferece autenticação, assinaturas e processamento em segundo plano, com uma API em Python e FastAPI apoiada por PostgreSQL, Celery e Redis.",
-      technologies: ["React", "Python", "FastAPI", "PostgreSQL", "Celery", "Redis", "Google Gemini"],
-      githubUrl: "https://github.com/NasserCaixeta/PI4-Backend",
-      image: "/images/projects/camelbox-financas.webp",
-      imageAlt: "Página inicial da plataforma Camelbox Finanças",
       featured: true,
     },
     {
@@ -190,64 +136,45 @@ export const pt = {
       liveUrl: "https://prospect-umber.vercel.app",
     },
     {
-      slug: "air-piano",
-      title: "Air Piano",
+      slug: "calocount-backend",
+      title: "CaloCount",
       description:
-        "Instrumento de visão computacional que interpreta gestos das mãos pela webcam e os transforma em notas polifônicas em tempo real.",
+        "Aplicação full stack para controle de calorias, registro de refeições e análise de alimentos por imagem com IA.",
       longDescription:
-        "O Air Piano é uma aplicação de visão computacional executada inteiramente no navegador. A webcam captura os movimentos sem enviar imagens para um servidor, e o MediaPipe identifica os 21 pontos de cada mão. Estabilização de movimento, calibração, histerese e máquinas de estado independentes interpretam cada dedo e convertem os gestos em eventos musicais. O áudio é produzido com Tone.js, e a arquitetura separa visão, gestos, mapeamento musical, síntese e renderização em Canvas. Testes automatizados cobrem jitter, perda de rastreamento, múltiplas mãos, paginação do teclado e controle das notas.",
-      technologies: ["Visão Computacional", "TypeScript", "MediaPipe", "Tone.js", "Canvas API", "Vitest"],
-      githubUrl: "https://github.com/NasserCaixeta/Virtual_Piano",
+        "Aplicação full stack para controle de calorias com registro de refeições, acompanhamento diário e análise de alimentos por imagem com IA. O projeto combina frontend, API REST, autenticação, banco de dados relacional e integrações para transformar registros alimentares em informações úteis para o usuário.",
+      technologies: ["React", "Node.js", "TypeScript", "PostgreSQL", "FastAPI", "Google Gemini"],
+      githubUrl: "https://github.com/NasserCaixeta/Calocount-Backend",
+      featured: true,
     },
     {
-      slug: "feira-no-ponto",
-      title: "Feira no Ponto",
+      slug: "camelbox-financas",
+      title: "Camelbox Finanças",
       description:
-        "Aplicativo mobile que reúne controle de estoque, registro de vendas e relatórios para pequenos comerciantes.",
+        "API backend para SaaS financeiro com autenticação, banco de dados, processamento de PDFs e extração de transações com IA.",
       longDescription:
-        "O Feira no Ponto organiza a operação diária de pequenos comerciantes em um aplicativo mobile. Usuários autenticados podem cadastrar e editar produtos, acompanhar o estoque, registrar vendas e consultar relatórios. A aplicação foi construída com React Native e Expo, utiliza navegação nativa e integra Firebase Authentication e Firestore para identidade e persistência dos dados.",
-      technologies: ["React Native", "Expo", "JavaScript", "Firebase", "Firestore"],
-      githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
-    },
-    {
-      slug: "advocacia-pedro-ribeiro",
-      title: "Pedro Ribeiro Advocacia",
-      description:
-        "Presença digital para advocacia empresarial e contratual, preparada para informar, gerar confiança e converter visitas em contatos.",
-      longDescription:
-        "O site apresenta serviços jurídicos com clareza, fortalece a autoridade do escritório por meio de artigos e conduz potenciais clientes ao contato direto. A equipe edita o conteúdo por um painel integrado com Sanity CMS, sem depender de alterações no código, e conta com integração segura ao WhatsApp, interface responsiva e publicação na Vercel.",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS", "Vitest", "Vercel"],
-      githubUrl: "https://github.com/NasserCaixeta/Projeto-Advocacia-PedroSilva",
-      liveUrl: "https://projeto-advocacia-pedro-silva.vercel.app",
-    },
-    {
-      slug: "barba-rock",
-      title: "Barba & Rock",
-      description:
-        "Experiência digital para barbearia que combina identidade editorial, catálogo de serviços e agendamento demonstrativo.",
-      longDescription:
-        "Barba & Rock é uma landing page conceitual com linguagem visual inspirada em pôsteres de shows. A experiência inclui navegação responsiva, menu móvel, catálogo de serviços, apresentação da equipe, avaliações, parallax e um fluxo demonstrativo de agendamento com serviço e profissional pré-selecionados. A interface respeita preferências de movimento reduzido e é validada por testes de componentes e testes E2E em diferentes tamanhos de tela.",
-      technologies: ["React", "Vite", "JavaScript", "Vitest", "Playwright"],
-      githubUrl: "https://github.com/NasserCaixeta/template-barbearia",
-      liveUrl: "https://template-barbearia-umber.vercel.app",
+        "API backend para um SaaS financeiro que processa extratos e faturas em PDF, extrai transações com IA, categoriza despesas e fornece dados estruturados para dashboards. A solução inclui autenticação JWT, persistência com SQLAlchemy, migrações com Alembic, prevenção de duplicidade e integração com Google Gemini.",
+      technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Google Gemini", "JWT"],
+      githubUrl: "https://github.com/NasserCaixeta/PI4-Backend",
+      featured: true,
     },
     {
       slug: "gois-ticket",
       title: "Góis-Ticket",
       description:
-        "Protótipo de central de chamados com autenticação, dashboard, perfil e acompanhamento de solicitações.",
+        "Sistema full stack de chamados para equipes de TI, com acompanhamento de tickets e dashboard.",
       longDescription:
-        "O Góis-Ticket explora a experiência de uma central de suporte em uma interface web. O protótipo reúne telas de login, cadastro, dashboard, perfil e chamados do usuário, organizadas com rotas próprias e componentes React. O projeto demonstra a evolução de uma primeira versão em HTML e CSS para uma aplicação de página única construída com React Router e Vite.",
-      technologies: ["React", "JavaScript", "React Router", "Vite"],
-      githubUrl: "https://github.com/NasserCaixeta/PI2-REACT",
+        "Sistema full stack de chamados para equipes de TI acompanharem solicitações, status e resolução de tickets. O projeto inclui interface web, backend, persistência em banco de dados e dashboard para dar mais visibilidade ao fluxo de atendimento.",
+      technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
+      githubUrl: "https://github.com/NasserCaixeta/PI3-FrontEnd",
+      featured: false,
     },
     {
       slug: "forte-asset-manager",
       title: "Gerenciador de Ativos Forte",
       description:
-        "Controle de ativos que mostra onde cada equipamento está, quem o utiliza e quais itens continuam disponíveis.",
+        "Sistema full stack para gestão de ativos de TI, funcionários e alocação de equipamentos.",
       longDescription:
-        "O Gerenciador de Ativos Forte dá ao departamento de TI uma visão centralizada de notebooks, monitores e outros equipamentos. A equipe associa ativos a funcionários, identifica itens disponíveis e reduz planilhas e controles manuais. A solução utiliza React, Node.js, TypeScript e PostgreSQL.",
+        "Sistema full stack para o departamento de TI controlar notebooks, monitores e outros ativos, associando equipamentos a funcionários e identificando itens disponíveis. O projeto usa frontend em React, backend em Node.js, TypeScript e PostgreSQL para organizar processos internos e reduzir controle manual.",
       technologies: ["React", "TypeScript", "Node.js", "PostgreSQL"],
       githubUrl:
         "https://github.com/NasserCaixeta/desafio-full-stack-forte-tecnologias",
@@ -255,9 +182,9 @@ export const pt = {
     {
       slug: "crash-recovery",
       title: "Sistema de Recuperação de Falhas",
-      description: "Infraestrutura resiliente que detecta falhas automaticamente e mantém tarefas em execução mesmo quando um worker sai do ar.",
+      description: "Sistema distribuído com monitoramento e tolerância a falhas.",
       longDescription:
-        "A solução monitora continuamente os workers, identifica interrupções por meio de heartbeats e redistribui tarefas para instâncias ativas. O fluxo demonstra como serviços distribuídos podem manter disponibilidade e equilíbrio de carga mesmo diante de falhas.",
+        "Monitor central que recebe heartbeats de workers, detecta automaticamente falhas e redistribui tarefas para workers ativos. Simula cenários reais de microserviços com balanceamento dinâmico e computação em nuvem com tolerância a falhas.",
       technologies: ["JavaScript", "Node.js", "WebSockets", "Docker"],
       githubUrl: "https://github.com/NasserCaixeta/Crash-Recovery",
     },
@@ -265,18 +192,28 @@ export const pt = {
       slug: "org-scraper",
       title: "OrgScraper",
       description:
-        "Pesquisa automatizada que transforma sites de empresas em informações úteis para equipes comerciais abordarem leads melhor preparados.",
+        "Ferramenta de web scraping para análise de empresas voltada para equipes de vendas.",
       longDescription:
-        "O OrgScraper visita sites de empresas, reúne informações sobre atuação e serviços e entrega uma análise pronta para prospecção. Com Python, BeautifulSoup e Flask, a ferramenta reduz o tempo de pesquisa manual e ajuda equipes comerciais a chegarem a cada conversa com mais contexto.",
+        "Aplicação que realiza web scraping de sites de empresas e retorna uma análise completa sobre o que a empresa faz, seus serviços e informações relevantes para equipes de vendas prospectar clientes.",
       technologies: ["Python", "BeautifulSoup", "Flask", "React"],
       githubUrl: "https://github.com/NasserCaixeta/desafiobna",
     },
     {
+      slug: "tutor-connect",
+      title: "TutorConnect",
+      description:
+        "Plataforma de conexão entre professores e alunos para aulas particulares.",
+      longDescription:
+        "Site desenvolvido para conectar professores a alunos, facilitando o acesso direto aos professores através de um catálogo e permitindo a comunicação entre ambos para agendar aulas diretamente na plataforma.",
+      technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
+      githubUrl: "https://github.com/NasserCaixeta/PI2-REACT",
+    },
+    {
       slug: "data-analysis-project",
       title: "Análise de Vagas de Pesquisa",
-      description: "Análise visual que transforma dados nacionais de vagas de pesquisa em recortes demográficos e indicadores comparáveis.",
+      description: "Projeto de análise de dados de vagas de pesquisas nacionais.",
       longDescription:
-        "A análise organiza vagas de pesquisa nacionais por idade, gênero, número de candidatos e outras variáveis demográficas. Com Python, Pandas e visualizações estatísticas, os dados brutos se tornam comparações e insights mais fáceis de interpretar.",
+        "Análise completa de vagas de pesquisas nacionais baseada em diferentes métricas como idade, número de candidatos, gênero e outras variáveis demográficas. Visualizações interativas e insights estatísticos.",
       technologies: ["Python", "Pandas", "Jupyter Notebook", "Matplotlib"],
       githubUrl: "https://github.com/NasserCaixeta/Data-Analysis-Project",
     },
@@ -284,9 +221,9 @@ export const pt = {
       slug: "cv-nasser",
       title: "Portfólio Pessoal",
       description:
-        "Experiência interativa que apresenta minha trajetória, meus produtos e a forma como transformo problemas em software.",
+        "Meu portfólio profissional desenvolvido com Next.js, TypeScript e Tailwind CSS.",
       longDescription:
-        "Este portfólio organiza projetos, competências e experiências em uma narrativa visual própria, com pixel art e interações responsivas. A experiência foi construída para carregar rápido, funcionar bem em diferentes telas e facilitar a descoberta do meu trabalho.",
+        "Site de portfólio pessoal criado para apresentar minhas habilidades, projetos e experiências profissionais. Desenvolvido com foco em performance, SEO e design moderno com tema escuro.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       githubUrl: "https://github.com/NasserCaixeta/CV-Nasser",
       liveUrl: "https://nassercaixeta.vercel.app",
@@ -294,19 +231,19 @@ export const pt = {
     {
       slug: "padaria-costao",
       title: "Site Padaria Costão",
-      description: "Vitrine digital para apresentar produtos, localização e canais de contato de uma padaria local.",
+      description: "Website institucional desenvolvido como freelancer.",
       longDescription:
-        "A Padaria Costão ganhou uma presença online simples e direta para divulgar seus produtos, ajudar clientes a encontrar a loja e facilitar o contato. A entrega freelancer priorizou navegação acessível e informações essenciais para o público local.",
+        "Site institucional completo desenvolvido para uma padaria parceira. Projeto freelancer com foco em apresentação dos produtos, localização e informações de contato.",
       technologies: ["HTML", "CSS", "JavaScript"],
       githubUrl: "https://github.com/NasserCaixeta/ProjetoPadaria",
     },
     {
       slug: "fake-pinterest",
       title: "FakePinterest",
-      description: "Galeria social para descobrir, salvar e organizar imagens em coleções pessoais.",
+      description: "Clone do Pinterest com gerenciamento de coleções de imagens.",
       longDescription:
-        "A aplicação permite criar coleções visuais, organizar pins por categorias e explorar imagens em uma experiência personalizada. Contas de usuário e persistência em SQLite mantêm cada acervo disponível e organizado.",
-      technologies: ["HTML", "CSS", "JavaScript", "Python", "Flask", "SQLite"],
+        "Aplicação web similar ao Pinterest que permite usuários criar e gerenciar coleções de imagens (pins) organizadas por categorias. Interface amigável para explorar, salvar e compartilhar imagens com experiência visual personalizada.",
+      technologies: ["HTML", "CSS", "JavaScript", "Flask", "SQLite"],
       githubUrl: "https://github.com/NasserCaixeta/ProjetoFakePinterest",
     },
   ],
