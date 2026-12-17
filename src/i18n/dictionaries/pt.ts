@@ -113,6 +113,29 @@ export const pt = {
       featured: true,
     },
     {
+      slug: "nota-tecnica",
+      title: "Nota Técnica",
+      description:
+        "Histórico veicular confiável que aproxima motoristas e oficinas e organiza manutenções, documentos e validações em um só lugar.",
+      longDescription:
+        "A Nota Técnica centraliza o histórico de manutenção de veículos para dar mais transparência a motoristas e oficinas. O motorista acompanha serviços e documentos, enquanto oficinas registram atendimentos e constroem reputação. O MVP inclui autenticação, cadastros, validação administrativa, prévia pública do histórico e ranking de oficinas, sustentados por React e uma API assíncrona em Python com FastAPI, PostgreSQL, migrações e testes automatizados.",
+      technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pytest"],
+      githubUrl: "https://github.com/NasserCaixeta/nota-tecnica-backend",
+      liveUrl: "https://nota-tecnica-frontend.vercel.app",
+      featured: true,
+    },
+    {
+      slug: "prospect",
+      title: "Prospect",
+      description:
+        "Central de prospecção que encontra empresas, organiza leads e dá visibilidade a cada etapa do trabalho comercial.",
+      longDescription:
+        "O Prospect reúne a jornada de prospecção em um único fluxo, desde a busca de empresas até a organização de leads e o acompanhamento das atividades da equipe. Perfis de acesso e dashboards ajudam a manter prioridades e resultados visíveis. A experiência em React sincroniza dados com TanStack Query, enquanto Python, FastAPI, PostgreSQL e automação de navegação sustentam buscas e operações.",
+      technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Playwright", "TanStack Query"],
+      githubUrl: "https://github.com/NasserCaixeta/Prospect-backend",
+      liveUrl: "https://prospect-umber.vercel.app",
+    },
+    {
       slug: "calocount-backend",
       title: "CaloCount",
       description:

@@ -112,7 +112,7 @@ O deploy é feito na **Vercel**, a partir da raiz do repositório, com os comand
 
 ## Projetos no portfólio
 
-Sócio Digital · checa-ai · CaloCount · Camelbox Finanças · Góis-Ticket · Gerenciador de Ativos Forte · Sistema de Recuperação de Falhas · OrgScraper · TutorConnect · Análise de Vagas de Pesquisa · Portfólio Pessoal · Site Padaria Costão · FakePinterest
+Sócio Digital · checa-ai · Nota Técnica · Prospect · CaloCount · Camelbox Finanças · Góis-Ticket · Gerenciador de Ativos Forte · Sistema de Recuperação de Falhas · OrgScraper · TutorConnect · Análise de Vagas de Pesquisa · Portfólio Pessoal · Site Padaria Costão · FakePinterest
 
 ## Créditos dos assets 3D
 

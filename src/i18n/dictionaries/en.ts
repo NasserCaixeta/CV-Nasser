@@ -113,6 +113,29 @@ export const en = {
       featured: true,
     },
     {
+      slug: "nota-tecnica",
+      title: "Nota Técnica",
+      description:
+        "A trusted vehicle history platform that connects drivers and repair shops while organizing maintenance, documents, and validation in one place.",
+      longDescription:
+        "Nota Técnica centralizes vehicle maintenance history to give drivers and repair shops greater transparency. Drivers can follow services and documents, while repair shops record work and build their reputation. The MVP includes authentication, registration, administrative validation, a public history preview, and shop ranking, powered by React and an asynchronous Python API with FastAPI, PostgreSQL, migrations, and automated tests.",
+      technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pytest"],
+      githubUrl: "https://github.com/NasserCaixeta/nota-tecnica-backend",
+      liveUrl: "https://nota-tecnica-frontend.vercel.app",
+      featured: true,
+    },
+    {
+      slug: "prospect",
+      title: "Prospect",
+      description:
+        "A prospecting hub that finds companies, organizes leads, and makes every stage of the sales workflow visible.",
+      longDescription:
+        "Prospect brings the prospecting journey into a single workflow, from company discovery to lead organization and team activity tracking. Access roles and dashboards keep priorities and results visible. The React experience synchronizes data with TanStack Query, while Python, FastAPI, PostgreSQL, and browser automation support searches and operations.",
+      technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Playwright", "TanStack Query"],
+      githubUrl: "https://github.com/NasserCaixeta/Prospect-backend",
+      liveUrl: "https://prospect-umber.vercel.app",
+    },
+    {
       slug: "calocount-backend",
       title: "CaloCount",
       description:
