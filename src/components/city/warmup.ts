@@ -2,7 +2,9 @@ import * as THREE from "three";
 
 /** Upload budget per frame, in pixels: one 2048² texture, or a handful of small ones. */
 const PIXELS_PER_FRAME = 2048 * 2048;
-const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+// requestAnimationFrame never fires in a background tab; a timer keeps the warm-up going there
+const nextFrame = () =>
+  new Promise<void>((resolve) => (document.hidden ? setTimeout(resolve, 0) : requestAnimationFrame(() => resolve())));
 
 /**
  * Upload every texture under `root` and compile its shaders now, while the loading screen is up,

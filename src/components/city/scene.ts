@@ -187,15 +187,19 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     // The city alone gates the loading screen; the character joins whenever it arrives. Its download
     // starts only once the city's is done, so the two never split the bandwidth on a slow connection.
     let heroLoad: Promise<GLTF> | null = null;
+    // GPU resources are freed only after a pending compile settles: three polls the materials meanwhile
+    let warming: Promise<void> = Promise.resolve();
     const cityReady = load(CITY_ASSETS.city).then(async (cityGltf) => {
       if (disposed) return false;
       heroLoad = load(CITY_ASSETS.character);
+      heroLoad.catch(() => {}); // handled below, once the city is up
       city = buildCity(cityGltf, { scene, renderer, toon, device });
       addTowerSign(scene, device);
       steam = createSteam(scene, city.steamPoints);
       // GPU uploads and shader compiles happen behind the loading screen, then one full frame
       // (post-processing included) so its passes are compiled too
-      await warmUp(renderer, scene, () => disposed, async (root) => void (await renderer.compileAsync(root, camera)));
+      warming = warmUp(renderer, scene, () => disposed, (root) => post.compile(root, false));
+      await warming;
       if (disposed) return false;
       post.render(0);
       performance.mark("city:ready");
@@ -212,7 +216,8 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
         if (!ok || !heroLoad) return;
         const heroGltf = await heroLoad;
         if (disposed) return;
-        await warmUp(renderer, heroGltf.scene, () => disposed, post.compile);
+        warming = warmUp(renderer, heroGltf.scene, () => disposed, post.compile);
+        await warming;
         if (disposed) return;
         hero = buildHero(heroGltf, scene, heroLights);
         performance.mark("city:hero");
@@ -229,13 +234,15 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onResize);
         document.removeEventListener("visibilitychange", onVisibility);
-        hero?.dispose();
-        city?.dispose();
-        post.dispose();
-        disposeTree(scene);
-        draco.dispose();
-        renderer.dispose();
-        renderer.forceContextLoss();
+        warming.catch(() => {}).finally(() => {
+          hero?.dispose();
+          city?.dispose();
+          post.dispose();
+          disposeTree(scene);
+          draco.dispose();
+          renderer.dispose();
+          renderer.forceContextLoss();
+        });
       },
     };
   }
