@@ -22,6 +22,11 @@ interface PostOptions {
 
 export interface Post {
   render(time: number): void;
+  /**
+   * Compile the shader variants `root` will need in every pass (the scene pass into the composer's
+   * target, the depth and mask overrides) without drawing a frame, so it can join the scene mid-scroll.
+   */
+  compile(root: THREE.Object3D): Promise<void>;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -58,6 +63,30 @@ export function createPost({ renderer, scene, camera, device, hidden, hasHero }:
     scene.overrideMaterial = null;
     scene.background = background;
     hide.forEach((o, i) => (o.visible = visible[i]));
+  }
+
+  async function compile(root: THREE.Object3D) {
+    const meshes: THREE.Mesh[] = [];
+    root.traverse((o) => {
+      if (o instanceof THREE.Mesh) meshes.push(o);
+    });
+    const own = meshes.map((m) => m.material);
+    const previous = renderer.getRenderTarget();
+    try {
+      renderer.setRenderTarget(composer.readBuffer);
+      await renderer.compileAsync(root, camera, scene);
+      for (const [override, target] of [
+        [depthMat, depthRT],
+        [maskMat, maskRT],
+      ] as const) {
+        meshes.forEach((m) => (m.material = override));
+        renderer.setRenderTarget(target);
+        await renderer.compileAsync(root, camera, scene);
+      }
+    } finally {
+      meshes.forEach((m, i) => (m.material = own[i]));
+      renderer.setRenderTarget(previous);
+    }
   }
 
   composer.addPass(new RenderPass(scene, camera));
@@ -116,6 +145,7 @@ export function createPost({ renderer, scene, camera, device, hidden, hasHero }:
   composer.addPass(fxaa);
 
   return {
+    compile,
     render(time) {
       grade.uniforms.t.value = time % 10;
       if (ink.enabled) renderDepth();

@@ -6,10 +6,11 @@ import { CITY_ASSETS, detectDevice } from "./constants";
 import { SIDEWALK_Y, WALK_X, createChoreography } from "./choreography";
 import { addLights, addSky, createToonShading } from "./environment";
 import { buildCity, type CityHandle } from "./city";
-import { buildHero, type HeroHandle } from "./hero";
+import { buildHero, createHeroLights, type HeroHandle } from "./hero";
 import { createFliers, createRain, createSteam } from "./effects";
 import { createPost } from "./postprocessing";
 import { addTowerSign } from "./sign";
+import { warmUp } from "./warmup";
 
 export interface CitySceneCallbacks {
   /** fraction 0..1 of all bytes, and bytes loaded so far */
@@ -72,6 +73,7 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     const toon = createToonShading();
     const rain = createRain(scene, device);
     const fliers = createFliers(scene, device);
+    const heroLights = createHeroLights(scene);
     let steam: ReturnType<typeof createSteam> | null = null;
     let city: CityHandle | null = null;
     let hero: HeroHandle | null = null;
@@ -102,13 +104,9 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
           resolve,
           (e) => {
             downloaded[url] = [e.loaded, e.total || e.loaded];
-            let a = 0;
-            let b = 0;
-            for (const [loaded, total] of Object.values(downloaded)) {
-              a += loaded;
-              b += total;
-            }
-            if (!disposed) callbacks.onProgress(b ? a / b : 0, a);
+            // the loading screen waits for the city only; the character streams in afterwards
+            const [a, b] = downloaded[CITY_ASSETS.city] ?? [0, 0];
+            if (!disposed && url === CITY_ASSETS.city) callbacks.onProgress(b ? a / b : 0, a);
           },
           reject,
         ),
@@ -185,22 +183,41 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
 
-    const characterLoad = load(CITY_ASSETS.character).catch((error) => {
-      console.warn("[city] character unavailable, rendering the city without it", error);
-      return null;
+    // The city alone gates the loading screen; the character joins whenever it arrives. Its download
+    // starts only once the city's is done, so the two never split the bandwidth on a slow connection.
+    let heroLoad: Promise<GLTF> | null = null;
+    const cityReady = load(CITY_ASSETS.city).then(async (cityGltf) => {
+      if (disposed) return false;
+      heroLoad = load(CITY_ASSETS.character);
+      city = buildCity(cityGltf, { scene, renderer, toon, device });
+      addTowerSign(scene, device);
+      steam = createSteam(scene, city.steamPoints);
+      // GPU uploads and shader compiles happen behind the loading screen, then one full frame
+      // (post-processing included) so its passes are compiled too
+      await warmUp(renderer, scene, () => disposed, async (root) => void (await renderer.compileAsync(root, camera)));
+      if (disposed) return false;
+      post.render(0);
+      performance.mark("city:ready");
+      callbacks.onReady();
+      start();
+      return true;
     });
-    Promise.all([load(CITY_ASSETS.city), characterLoad])
-      .then(([cityGltf, heroGltf]) => {
+    cityReady.catch((error) => {
+      if (!disposed) callbacks.onError(error);
+    });
+
+    cityReady
+      .then(async (ok) => {
+        if (!ok || !heroLoad) return;
+        const heroGltf = await heroLoad;
         if (disposed) return;
-        city = buildCity(cityGltf, { scene, renderer, toon, device });
-        addTowerSign(scene, device);
-        hero = heroGltf ? buildHero(heroGltf, scene) : null;
-        steam = createSteam(scene, city.steamPoints);
-        callbacks.onReady();
-        start();
+        await warmUp(renderer, heroGltf.scene, () => disposed, post.compile);
+        if (disposed) return;
+        hero = buildHero(heroGltf, scene, heroLights);
+        performance.mark("city:hero");
       })
       .catch((error) => {
-        if (!disposed) callbacks.onError(error);
+        if (!disposed && city) console.warn("[city] character unavailable, rendering the city without it", error);
       });
 
     return {
