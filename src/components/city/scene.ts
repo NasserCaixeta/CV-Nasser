@@ -94,7 +94,8 @@ export function createCityScene(canvas: HTMLCanvasElement, callbacks: CitySceneC
 
     // ------------------------------------------------------------ loading
     const manager = new THREE.LoadingManager();
-    const draco = new DRACOLoader(manager).setDecoderPath(CITY_ASSETS.draco);
+    // fetch and start the decoder now, while city.glb is still downloading
+    const draco = new DRACOLoader(manager).setDecoderPath(CITY_ASSETS.draco).preload();
     const loader = new GLTFLoader(manager).setDRACOLoader(draco);
     const downloaded: Record<string, [number, number]> = {};
     const load = (url: string) =>
