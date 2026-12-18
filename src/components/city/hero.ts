@@ -8,7 +8,28 @@ export interface HeroHandle {
   dispose(): void;
 }
 
-export function buildHero(gltf: GLTF, scene: THREE.Scene): HeroHandle {
+export interface HeroLights {
+  rim: THREE.SpotLight;
+  key: THREE.PointLight;
+}
+
+const RIM_INTENSITY = 18;
+const KEY_INTENSITY = 9;
+
+/**
+ * The character's lights exist from the first frame, dark until the character arrives: adding lights
+ * later would change the light count and force every material's shader to recompile mid-scroll.
+ */
+export function createHeroLights(scene: THREE.Scene): HeroLights {
+  const rim = new THREE.SpotLight(0x7fdcff, 0, 8, 0.6, 0.6, 1.5);
+  rim.position.set(1.5, 3, -2.5);
+  const key = new THREE.PointLight(0xffd2b0, 0, 5, 1.5);
+  key.position.set(-0.8, 1.9, 1.4);
+  scene.add(rim, key);
+  return { rim, key };
+}
+
+export function buildHero(gltf: GLTF, scene: THREE.Scene, lights: HeroLights): HeroHandle {
   const model = gltf.scene;
   const mixer = new THREE.AnimationMixer(model);
   const clips = gltf.animations;
@@ -56,13 +77,11 @@ export function buildHero(gltf: GLTF, scene: THREE.Scene): HeroHandle {
   scene.add(group);
 
   // rim light so the figure separates from the background (added after the layer pass on purpose)
-  const rim = new THREE.SpotLight(0x7fdcff, 18, 8, 0.6, 0.6, 1.5);
-  rim.position.set(1.5, 3, -2.5);
+  const { rim, key } = lights;
   rim.target = group;
-  group.add(rim);
-  const key = new THREE.PointLight(0xffd2b0, 9, 5, 1.5);
-  key.position.set(-0.8, 1.9, 1.4);
-  group.add(key);
+  group.add(rim, key); // re-parented from the scene, keeping their local offsets
+  rim.intensity = RIM_INTENSITY;
+  key.intensity = KEY_INTENSITY;
 
   return {
     place(x, y, z, v, speed, camera, dt) {

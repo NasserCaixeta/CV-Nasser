@@ -22,6 +22,11 @@ interface PostOptions {
 
 export interface Post {
   render(time: number): void;
+  /**
+   * Compile the shader variants `root` will need in every pass (the scene pass into the composer's
+   * target, the depth and mask overrides) without drawing a frame, so it can join the scene mid-scroll.
+   */
+  compile(root: THREE.Object3D, withMask?: boolean): Promise<void>;
   resize(width: number, height: number): void;
   dispose(): void;
 }
@@ -58,6 +63,32 @@ export function createPost({ renderer, scene, camera, device, hidden, hasHero }:
     scene.overrideMaterial = null;
     scene.background = background;
     hide.forEach((o, i) => (o.visible = visible[i]));
+  }
+
+  async function compile(root: THREE.Object3D, withMask = true) {
+    const meshes: THREE.Mesh[] = [];
+    root.traverse((o) => {
+      if (o instanceof THREE.Mesh) meshes.push(o);
+    });
+    const own = meshes.map((m) => m.material);
+    const previous = renderer.getRenderTarget();
+    // compileAsync picks the variants synchronously, so each pass's state is set only around the
+    // call and restored before any frame of the running loop can see it
+    const kick = (target: THREE.WebGLRenderTarget, override?: THREE.Material, layer = 0) => {
+      if (override) meshes.forEach((m) => (m.material = override));
+      renderer.setRenderTarget(target);
+      camera.layers.set(layer); // the mask pass sees only layer 1, and so no lights
+      try {
+        return renderer.compileAsync(root, camera, scene);
+      } finally {
+        camera.layers.set(0);
+        renderer.setRenderTarget(previous);
+        meshes.forEach((m, i) => (m.material = own[i]));
+      }
+    };
+    const pending = [kick(composer.readBuffer), kick(depthRT, depthMat)];
+    if (withMask) pending.push(kick(maskRT, maskMat, 1));
+    await Promise.all(pending);
   }
 
   composer.addPass(new RenderPass(scene, camera));
@@ -116,6 +147,7 @@ export function createPost({ renderer, scene, camera, device, hidden, hasHero }:
   composer.addPass(fxaa);
 
   return {
+    compile,
     render(time) {
       grade.uniforms.t.value = time % 10;
       if (ink.enabled) renderDepth();

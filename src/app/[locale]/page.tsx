@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
+import { CITY_ASSETS } from "@/components/city/constants";
 import { CityBackgroundClient } from "@/components/city/CityBackgroundClient";
 import { Header } from "@/components/layout/Header";
 import { ScrollHint } from "@/components/layout/ScrollHint";
@@ -19,6 +21,11 @@ export default async function Home({ params }: HomePageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dictionary = getDictionary(locale);
+
+  // Start the city's download with the HTML instead of after hydration. Same request mode as three's
+  // FileLoader (a same-origin fetch) so the loader reuses it. The character is left out on purpose:
+  // it downloads after the city so the two never split the bandwidth.
+  preload(CITY_ASSETS.city, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
 
   return (
     <>
